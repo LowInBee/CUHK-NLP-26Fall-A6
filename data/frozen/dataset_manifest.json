@@ -1,0 +1,42 @@
+{
+  "datasets": {
+    "math500": {
+      "raw_source": "https://huggingface.co/datasets/HuggingFaceH4/MATH-500/resolve/main/test.jsonl",
+      "raw_file": "data/raw/math500_test.jsonl",
+      "raw_sha256": "35DC41080A3680858B27FA7E0533D2D547825316FC5DAFE5D316F4CCC5A06132",
+      "questions_file": "data/frozen/math500_level45_questions.jsonl",
+      "questions_sha256": "6E93BCA50C68DB0DD3FB911AB59D6E15BFEA67764B7CBB4A477F075A24D6BFC2",
+      "answers_file": "data/frozen/math500_level45_answers.jsonl",
+      "answers_sha256": "2FD84453B93E3FC33217D4336AA2AE3A36F0D93F844F3EE2D5123F04D548EBAF",
+      "selection": "30 questions: 15 level 4 and 15 level 5, deterministic subject round-robin"
+    },
+    "aimo3_reference": {
+      "csv_source": "https://raw.githubusercontent.com/abonvalle/AIMO3-Kaggle/main/reference.csv",
+      "csv_file": "data/raw/aimo3_reference.csv",
+      "csv_sha256": "3F020847D92E52B138734B30A8F45770F6587E8A7D7E4E869D349E8B0343B5C8",
+      "pdf_source": "https://huggingface.co/datasets/UR-xiaoyang/AIMO3_CoT/resolve/main/AIMO3_Reference_Problems.pdf",
+      "pdf_file": "data/raw/aimo3_reference_problems.pdf",
+      "pdf_sha256": "CCAA69CD1DB1384638A5DA0571250B642E9DA4B5A70AF4EF2B31597AFBDB95CF",
+      "questions_file": "data/frozen/aimo3_reference_questions.jsonl",
+      "questions_sha256": "71995DB493E5C76DCCB95449EE854A76453776C56FFD6F8FD19C36170E9A91EC",
+      "answers_file": "data/frozen/aimo3_reference_answers.jsonl",
+      "answers_sha256": "A7D0B0DE72A8291FF9F59213A28A8C2DD4F21A4FF9D31F69D0A5D19633E34439",
+      "selection": "10 public reference problems"
+    },
+    "combined_fallback": {
+      "questions_file": "data/frozen/combined_questions.jsonl",
+      "questions_sha256": "A5E492B9DEE7BED71896EA72E655C4E0AA55F7A4A04E09991867FA8F66863AED",
+      "answers_file": "data/frozen/combined_answers.jsonl",
+      "answers_sha256": "4C2DC87FE72A33DDCDC4C0B3E6C3F7E27BD1B340CA3CB6B5446181EF239EFC36",
+      "selection": "Separate source labels preserved for reporting; do not aggregate accuracy across datasets."
+    }
+  },
+  "price_snapshot_file": "data/frozen/price_snapshot.json",
+  "price_snapshot_sha256": "3DC53A725F56ACF37A053E0F6E643243B1BFD45347FEDB156030EBCD53E7EA53",
+  "downloaded_on_utc_date": "2026-11-12",
+  "notes": [
+    "AIMO reference CSV is a public mirror; verify course-use terms before reporting it.",
+    "AIMO private/test labels were not accessed.",
+    "The price snapshot uses conservative peak published rates and should be rechecked before a real run."
+  ]
+}

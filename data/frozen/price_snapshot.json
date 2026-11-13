@@ -1,0 +1,9 @@
+{
+  "snapshot_id": "deepseek-flash-peak-20261112-usd-cny-imf-20261111",
+  "source": "DeepSeek official pricing: deepseek-flash peak cache-miss input USD 0.30, cache-hit input USD 0.006, output USD 1.20 per million tokens; converted at IMF representative USD/CNY rate 6.6705 dated 2026-11-11. Peak rates are used conservatively.",
+  "captured_at_utc": "2026-11-12T13:41:00Z",
+  "currency": "CNY",
+  "uncached_input_cny_per_million_tokens": "2.00115",
+  "cached_input_cny_per_million_tokens": "0.040023",
+  "output_cny_per_million_tokens": "8.0046"
+}

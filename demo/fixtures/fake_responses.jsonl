@@ -1,0 +1,8 @@
+{"question_id":"dev-q01","role":"solver","candidate_id":"candidate-1","repetition":1,"text":"x = 42.\nFINAL_ANSWER: 42","usage":{"prompt_tokens":12,"completion_tokens":8}}
+{"question_id":"dev-q01","role":"solver","candidate_id":"candidate-2","repetition":1,"text":"The equation gives x = 41.\nFINAL_ANSWER: 41","usage":{"prompt_tokens":12,"completion_tokens":8}}
+{"question_id":"dev-q01","role":"solver","candidate_id":"candidate-3","repetition":1,"text":"Subtracting 8 gives x = 42.\nFINAL_ANSWER: 42","usage":{"prompt_tokens":12,"completion_tokens":8}}
+{"question_id":"dev-q01","role":"verifier","candidate_id":"verifier","repetition":1,"text":"SELECTED_CANDIDATE: candidate-1\nCONFIDENCE: 0.9\nCRITERION: candidate-1 matches the arithmetic.","usage":{"prompt_tokens":20,"completion_tokens":8}}
+{"question_id":"dev-q02","role":"solver","candidate_id":"candidate-1","repetition":1,"text":"3 + 4 = 7.\nFINAL_ANSWER: 7","usage":{"prompt_tokens":12,"completion_tokens":8}}
+{"question_id":"dev-q02","role":"solver","candidate_id":"candidate-2","repetition":1,"text":"3 + 4 = 8.\nFINAL_ANSWER: 8","usage":{"prompt_tokens":12,"completion_tokens":8}}
+{"question_id":"dev-q02","role":"solver","candidate_id":"candidate-3","repetition":1,"text":"3 + 4 = 9.\nFINAL_ANSWER: 9","usage":{"prompt_tokens":12,"completion_tokens":8}}
+{"question_id":"dev-q02","role":"verifier","candidate_id":"verifier","repetition":1,"text":"SELECTED_CANDIDATE: candidate-1\nCONFIDENCE: 0.9\nCRITERION: candidate-1 is correct.","usage":{"prompt_tokens":20,"completion_tokens":8}}

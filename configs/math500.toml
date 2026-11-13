@@ -1,0 +1,38 @@
+[dataset]
+source = "math500"
+question_file = "data/frozen/math500_level45_questions.jsonl"
+answer_file = "data/frozen/math500_level45_answers.jsonl"
+split = "level4_5_stratified_30"
+question_ids = []
+
+[run]
+repetitions = 3
+conditions = ["direct_low", "direct_high", "self_consistency_3", "outcome_verifier", "step_verifier"]
+max_concurrency = 3
+retry_transport_once = true
+output_root = "artifacts/runs"
+
+[api]
+mock_api = false
+model = "deepseek-flash"
+base_url = "https://api.deepseek.com"
+top_p = 1.0
+timeout_seconds = 180
+
+[api.reasoning_effort]
+direct_low = "low"
+direct_high = "high"
+self_consistency_3 = "high"
+outcome_verifier = "high"
+step_verifier = "high"
+
+[budget]
+hard_limit_cny = 100
+pause_at_cny = 80
+no_new_batch_at_cny = 90
+price_snapshot = "data/frozen/price_snapshot.json"
+
+[scoring]
+answer_format = "math"
+invalid_is_wrong = true
+math_evaluator = "math-verify==0.9.0"

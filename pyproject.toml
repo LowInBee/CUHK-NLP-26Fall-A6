@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a6-scaling"
+version = "0.1.0"
+description = "Minimal reproducible harness for A6 test-time scaling experiments."
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=1.0",
+  "matplotlib>=3.7",
+  "math-verify==0.9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["demo/tests"]
+cache_dir = "demo/.cache/pytest"
+addopts = "--basetemp=demo/.tmp/pytest"
