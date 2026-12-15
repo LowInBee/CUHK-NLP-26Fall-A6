@@ -32,7 +32,7 @@
     }
   },
   "price_snapshot_file": "data/frozen/price_snapshot.json",
-  "price_snapshot_sha256": "3DC53A725F56ACF37A053E0F6E643243B1BFD45347FEDB156030EBCD53E7EA53",
+  "price_snapshot_sha256": "B6AB95C4D68354ACCE7870884583B83BDDF3D877115FA9212DF27BA246EB73D4",
   "downloaded_on_utc_date": "2026-11-12",
   "notes": [
     "AIMO reference CSV is a public mirror; verify course-use terms before reporting it.",

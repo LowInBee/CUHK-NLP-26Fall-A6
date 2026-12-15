@@ -1,0 +1,331 @@
+\documentclass{article}
+
+% Use [preprint] so author details are rendered for course submission.
+\usepackage[preprint]{neurips_2024}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath,amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{siunitx}
+\sisetup{detect-all=true}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdfauthor={Yunshan Tan},
+  pdftitle={Test-Time Scaling on the Quality-Latency-Cost Frontier in Competition Mathematics}
+}
+
+\crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}
+\crefname{table}{Table}{Tables}
+\crefname{figure}{Figure}{Figures}
+\crefname{equation}{Eq.}{Eqs.}
+
+\title{Test-Time Scaling on the Quality--Latency--Cost Frontier:\\Thinking Effort vs.\ Independent Verification in Competition Math}
+
+\author{%
+  Yunshan Tan \\
+  School of Data Science / Artificial Intelligence and Robotics \\
+  The Chinese University of Hong Kong, Shenzhen \\
+  \texttt{226040575@link.cuhk.edu.cn} \\
+  Code \& Logs: \url{https://github.com/LowInBee/CUHK-NLP-26Fall-A6}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+% ======= Abstract =======
+\begin{abstract}
+When solving competition mathematics under a fixed API budget, should practitioners spend inference compute on longer internal reasoning chains or on prompt-based verification over multiple candidates? We map the two-axis quality--latency--cost frontier of the official DeepSeek-Flash API across three reasoning-effort tiers (\texttt{none}, \texttt{low}, \texttt{high}) and three selection strategies (majority voting, independent outcome verification, and independent step verification) under a hard CNY~100 budget. After finding that thinking-enabled DeepSeek-Flash saturates MATH-500 Levels~4--5 and AIMO~3 reference problems at \SI{96.7}{\percent}--\SI{100}{\percent} accuracy with $\le\SI{1.1}{\percent}$ diverse candidate pools, we pre-screen and freeze a harder 2026 split from MathArena HMMT February 2026 alongside a non-thinking control on MATH-500 Level~5. On HMMT February 2026 (180 trials, two repetitions), enabling \texttt{low} thinking dominates verification, raising accuracy from \SI{15.0}{\percent} to \SI{90.0}{\percent} while halving cost per correct answer from \$0.0856 to \$0.0455; \texttt{high} thinking reaches \SI{95.0}{\percent} at \$0.0542/question (P50 \SI{89.6}{\second}), whereas step verification improves over voting only under \texttt{none} effort (\SI{20.0}{\percent} vs.\ \SI{15.0}{\percent}). Our main limitation is the modest main-set size ($n=10$ problems $\times 2$ repetitions) on a mutable API alias, which yields wide confidence intervals for small verifier differences. All six runs finished for CNY~55.72 (\$8.31) peak cost and replay offline in one command.
+\end{abstract}
+
+% ======= 1. Introduction =======
+\section{Introduction}
+
+\paragraph{Question and Motivation.}
+Inference-time scaling improves large language model (LLM) math performance without retraining, but commercial APIs charge per token and incur wall-clock latency. This raises a practical allocation question: \emph{under a fixed budget, is it better to spend tokens on deeper internal reasoning (\emph{thinking effort}) or on sampling and scoring multiple candidates with prompt-based verifiers?} Answering this question requires measuring realized accuracy, latency, and monetary cost per correct answer on problems that are neither too easy nor impossible. Prior work demonstrates gains from self-consistency~\citep{wang2023selfconsistency}, process supervision~\citep{lightman2024verify}, outcome value models~\citep{yu2024ovm}, and compute-optimal search~\citep{snell2025scaling}. However, frontier reasoning APIs~\citep{deepseek2025r1} now saturate established public benchmarks such as MATH-500~\citep{hendrycks2021math}, collapsing candidate diversity so verifiers merely rank identical answers. Meanwhile, prompt-based verifiers running on the same API add token cost, latency, and JSON formatting failures that FLOP-only studies omit.
+
+\paragraph{Approach and Headline Findings.}
+We build an append-only, budget-guarded evaluation harness (Protocol~v2) and conduct a four-stage measurement study on \texttt{deepseek-flash}. First, we preserve and audit our initial 630-trial ceiling-regime runs on MATH-500 L4--5 and AIMO~3 reference problems, pairing them with a thinking-disabled control on MATH-500 L5 to isolate benchmark saturation. Second, we run a disjoint 6-problem pre-screen on fresh 2026 competition math (MathArena HMMT February 2026~\citep{balunovic2025matharena}) and freeze a 10-problem hard main set for a complete $3 \times 3$ matrix (\texttt{none}/\texttt{low}/\texttt{high} effort $\times$ \texttt{none}/\texttt{outcome}/\texttt{step} verification, $k=3$ candidates, two repetitions). Our headline result is sharp: \emph{internal thinking effort dominates prompt verification}---\texttt{low} thinking lifts accuracy from \SI{15.0}{\percent} to \SI{90.0}{\percent} and cuts cost per correct answer by \SI{46.8}{\percent} (\$0.0455/correct), while step verification helps only in the high-diversity, weak-reasoning regime (\SI{20.0}{\percent} vs.\ \SI{15.0}{\percent} under \texttt{none}). Our main limitation is the small held-out set ($n=10$ problems $\times 2$ repetitions) and same-model prompt verifiers rather than trained reward models. All code, frozen manifests, and raw logs (1,663 API calls; CNY~55.72 / \$8.31 total peak spend) are released for one-command offline reproduction.
+
+% ======= 2. Related Work =======
+\section{Related Work}
+
+\paragraph{Inference-Time Scaling and Reasoning Models.}
+Chain-of-thought prompting~\citep{wei2022chain} showed that intermediate steps aid symbolic reasoning, and self-consistency~\citep{wang2023selfconsistency} improved accuracy by voting over sampled chains. Reinforcement-learned reasoning models such as DeepSeek-R1~\citep{deepseek2025r1} internalize long search traces, while \citet{snell2025scaling} analyzed when parallel sampling beats sequential revision under fixed FLOPs. Yet commercial API users pay wall-clock latency and token dollars across configurable thinking tiers (\texttt{none}, \texttt{low}, \texttt{high}), leaving a measurement gap on real API frontiers.
+
+\paragraph{Verification Strategies.}
+\citet{lightman2024verify} showed that trained step-level Process Reward Models (PRMs) outperform Outcome Reward Models (ORMs) on hard MATH problems, and \citet{yu2024ovm} used Outcome-supervised Value Models (OVMs) to guide search. Training dedicated reward models requires labeled steps and GPUs; in practice, API pipelines often substitute \emph{same-model prompt verifiers}. We do not claim PRM/OVM replication; instead, we measure whether isolated prompt-based outcome and step verifiers justify their latency, token cost, and parsing fragility against majority voting.
+
+\paragraph{Benchmark Saturation.}
+Static public benchmarks such as MATH~\citep{hendrycks2021math} saturate quickly on modern reasoning models, masking method differences. \citet{balunovic2025matharena} introduced MathArena to evaluate LLMs on newly released contests (AIME, HMMT) shortly after publication. We adopt MathArena HMMT February 2026 to escape the ceiling observed on MATH-500 and AIMO~3 reference problems while treating contamination strictly as an unproven hypothesis.
+
+% ======= 3. Method =======
+\section{Method}
+
+\Cref{fig:pipeline} gives the high-level view of our evaluation harness (Protocol~v2). We first define the two-axis task and strict failure accounting (\Cref{sec:task}), then detail how we generate paired solver pools and score candidates independently without ground-truth leakage (\Cref{sec:protocol}). Verbatim prompt templates and JSON schemas appear in Appendix~\ref{app:prompts}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/pipeline.pdf}
+  \caption{Protocol~v2 evaluation pipeline. Each $(q, e, r)$ generates $k=3$ independent solver candidates once (shared paired pool). Majority voting, independent outcome verification, and independent step verification evaluate that identical pool without ground-truth access; metrics and plots replay offline.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Task Definition and Failure Accounting}
+\label{sec:task}
+Given a competition math problem $q$ with hidden gold answer $y^*(q)$, a strategy $\pi_{e,v}$ combines solver reasoning effort $e \in \{\texttt{none}, \texttt{low}, \texttt{high}\}$ with verifier strength $v \in \{\texttt{none}, \texttt{outcome}, \texttt{step}\}$ over $k=3$ candidates to output a normalized prediction $\hat{y} = \pi_{e,v}(q)$. Each trial $(q, e, v, r)$ across independent repetitions $r \in \{1,\dots,R\}$ records binary exact-match correctness $a = \mathbb{I}[\text{equiv}(\hat{y}, y^*(q))]$, end-to-end latency $L$ (seconds), and monetary cost $C$ (CNY and USD). Unparseable answers, server-truncated responses (\texttt{finish\_reason=length}), and malformed verifier outputs count strictly as incorrect ($a=0$) and are never silently retried.
+
+\subsection{Shared Paired Pools and Independent Per-Candidate Verification}
+\label{sec:protocol}
+Two design choices address both scientific rigor and our CNY~100 budget ceiling:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Why Shared Paired Pools per $(q, e, r)$?} Generating separate solver pools for every verifier strategy triples solver cost and injects sampling noise between verifier comparisons. Instead, for each $(q, e, r)$, we issue $k=3$ concurrent, independent API calls (\texttt{n=1}, no \texttt{max\_tokens} cap) using \texttt{solver\_v2}. All three selection methods ($v \in \{\texttt{none}, \texttt{outcome}, \texttt{step}\}$) evaluate this exact pool, cutting solver spend by \SI{66.7}{\percent} while forming a tighter paired comparison. Each solver call is billed once in the project ledger, while its full cost and parallel wall-clock span are charged to every strategy using it.
+  \item \textbf{Why Independent Per-Candidate Verifiers?} A verifier that sees all candidates at once or runs only when answers disagree conflates cross-candidate comparison with trajectory verification and skips unanimous pools. In Protocol~v2, both verifiers score each candidate $c_i \in \{c_1, c_2, c_3\}$ in a separate serial call without seeing $y^*(q)$ or sibling candidates, even when answers agree:
+  \begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+    \item \emph{Majority Vote ($v=\texttt{none}$):} Plurality over normalized valid answers; ties break by smallest candidate ID.
+    \item \emph{Outcome Verifier ($v=\texttt{outcome}$):} Sees only $q$ and $c_i$'s raw final answer; must output strict JSON \texttt{\{"score": s\_i, "reason": ...\}} with $s_i \in [0,1]$.
+    \item \emph{Step Verifier ($v=\texttt{step}$):} Sees $q$ and $c_i$'s full visible reasoning trace; must output strict JSON with overall $s_i \in [0,1]$, summary reason, and a non-empty list of scored steps.
+  \end{enumerate}
+\end{itemize}
+
+For $v \in \{\texttt{outcome}, \texttt{step}\}$, any invalid or truncated JSON across the three calls marks the trial \texttt{invalid\_verifier\_output} ($a=0$). Otherwise, the highest-scoring parseable candidate wins:
+\begin{equation}
+  c^* = \arg\max_{c_i \in \mathcal{V}(q,e,r)} s_i \quad \text{(breaking ties by smallest candidate ID)},
+  \label{eq:selection}
+\end{equation}
+where $\mathcal{V}(q,e,r)$ denotes candidates with valid parsed answers.
+
+% ======= 4. Experimental Setup =======
+\section{Experimental Setup}
+
+\paragraph{Datasets and Held-Out Splits.}
+All datasets are public benchmarks frozen locally with SHA-256 manifests: (1)~\textbf{Main Experiment \& Pre-Screen (MathArena HMMT Feb 2026~\citep{balunovic2025matharena}):} 33 pure-text LaTeX problems across Algebra, Number Theory, Combinatorics, and Geometry (33/33 gold answers verified under \texttt{math-verify==0.9.0}). We split these into a disjoint \textbf{6-problem pre-screen split} (\texttt{\#05, \#08, \#15, \#18, \#25, \#28}) to verify non-saturation before spending budget, and a held-out \textbf{10-problem hard main split} (\texttt{\#07, \#09, \#10, \#16, \#19, \#20, \#27, \#29, \#30, \#33}) from the hardest tail of each track. (2)~\textbf{Non-Thinking Control (MATH-500 L5):} 10 Level~5 problems (\texttt{math500-016}--\texttt{029}) evaluated with thinking disabled (\texttt{none}) and \texttt{temperature=0.7}. (3)~\textbf{Ceiling Case Study:} Our preserved initial runs on 30 MATH-500 L4--5 problems~\citep{hendrycks2021math} and 10 public AIMO~3 reference problems (reported separately).
+
+\paragraph{Metrics, Checker, and Bootstrap CIs.}
+Symbolic math equivalence uses pinned \texttt{math-verify==0.9.0}; AIMO~3 integer answers use exact integer matching. We separate \emph{selected-answer accuracy} from \emph{oracle candidate coverage} via the unbiased pass@$k$ estimator~\citep{chen2021codex}:
+\begin{equation}
+  \widehat{\text{pass}@k} = 1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}, \qquad k \in \{1,2,3\},
+  \label{eq:passk}
+\end{equation}
+averaged over $(q,r)$ trials with $n=3$ candidates and $c$ correct (unparseable candidates count as wrong). We report 10,000-sample question-cluster paired bootstrap \SI{95}{\percent} CIs (seed \texttt{20261112}), output tokens, P50/P95 latency (parallel solver span plus serial verifier calls), CNY/USD cost per question, \emph{cost per correct answer} ($\sum C / \sum a$), candidate pool diversity (fraction of pools with $>1$ normalized answer), and cost--accuracy Pareto-frontier membership.
+
+\paragraph{API, Model Provenance, and Budget Guards.}
+All experiments call the official DeepSeek OpenAI-compatible API (\texttt{https://api.deepseek.com}), alias \texttt{deepseek-flash} (documented as \texttt{DeepSeek-V4.1-Flash-1017}; treated as a mutable alias). Effort \texttt{none} sends \texttt{extra\_body=\{"thinking": \{"type": "disabled"\}\}}; \texttt{low}/\texttt{high} enable thinking with \texttt{reasoning\_effort}. Because DeepSeek thinking mode ignores temperature and lacks verified deterministic seeds, thinking runs use unseeded independent repetitions (\texttt{top\_p=1.0}); the non-thinking MATH-500 control sets \texttt{temperature=0.7}. Per-call \texttt{system\_fingerprint} logging recorded \texttt{bc19ba97cbe016479903222bb1578db6} across legacy, pre-screen, and control runs, and two backend fingerprints (\texttt{bc19ba97...} and \texttt{73542ed2c8053d571c85d712aa4ac397}) during the HMMT main run. Costs use conservative peak CNY rates (2 / 0.04 / 8 CNY per 1M uncached-in / cached-in / out tokens; off-peak is \SI{50}{\percent} lower) converted at 2026-12-13 PBOC parity ($0.1491$~USD/CNY). The harness runs in Python~3.12 (\texttt{openai==3.49.0}, \texttt{max\_retries=0}, concurrency $\le 3$) with automatic budget guards (pause at CNY~80, stop at CNY~90, hard cap CNY~100).
+
+% ======= 5. Results and Analysis =======
+\section{Results and Analysis}
+
+\subsection{Main Frontier on HMMT February 2026}
+\Cref{tab:main} and \Cref{fig:frontier} report the full $3\times 3$ matrix on the held-out 10-problem HMMT Feb 2026 set (180 trials; 181 solver calls including one retried connection drop + 360 verifier calls; unique-call peak cost CNY~15.97 / \$2.38). Three findings stand out:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Thinking Effort Dominates Verification:} Moving from \texttt{none} to \texttt{low} thinking jumps accuracy by +75.0~pp (\SI{15.0}{\percent} $\to$ \SI{90.0}{\percent}) while \emph{cutting cost per correct answer by \SI{46.8}{\percent}} (\$0.0856 $\to$ \textbf{\$0.0455}/correct). Escalating to \texttt{high} adds +5.0~pp (\SI{95.0}{\percent}) at +\SI{32.4}{\percent} cost and +\SI{22.1}{\second} P50 latency.
+  \item \textbf{Step Verification Helps Only Under High Diversity:} Under \texttt{none} effort, \SI{90}{\percent} of pools (18/20) diverge and oracle coverage climbs from \SI{13.3}{\percent} (pass@1) to \SI{30.0}{\percent} (pass@3; \Cref{fig:passk}a). Here, \texttt{none\_\_step} reaches \SI{20.0}{\percent}, beating majority voting and \texttt{none\_\_outcome} (\SI{15.0}{\percent}) and earning a Pareto point, though still 10.0~pp below the oracle bound.
+  \item \textbf{Prompt Verifiers Lose Value Once Thinking Is Strong:} Under \texttt{low} and \texttt{high} effort, only 6/20 pools (\SI{30}{\percent}) diverge, and majority voting already equals oracle pass@3 (\SI{90.0}{\percent} and \SI{95.0}{\percent}). Adding non-thinking verifiers strictly raises cost and latency (+3--9s), and one JSON formatting error drops \texttt{low\_\_step} to \SI{85.0}{\percent}.
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \caption{Main $3\times 3$ results on held-out HMMT February 2026 (10 problems $\times 2$ reps, $n=20$ trials/cell, $k=3$ shared solver pool, \texttt{verifier\_effort=none}). Costs use peak CNY rates and 2026-12-13 PBOC FX ($0.1491$ USD/CNY). Best accuracy and lowest USD/correct in \textbf{bold}; $\star$ marks Pareto frontier.}
+  \label{tab:main}
+  \scriptsize
+  \setlength{\tabcolsep}{2.7pt}
+  \begin{tabular}{lcccccccccc}
+    \toprule
+    Condition & Acc (\%) & 95\% CI & p@1 / p@3 & Rep1/2 & Out Tok & CNY/Q & USD/Q & USD/Corr & P50 / P95 (s) & Frontier \\
+    \midrule
+    \texttt{none\_\_none}    & 15.0 & [0.0, 35.0]  & 13.3 / 30.0 & 20/10 & 10,659 & 0.0861 & \$0.0128 & \$0.0856 & 17.6 / 24.0   & $\star$ \\
+    \texttt{none\_\_outcome} & 15.0 & [0.0, 40.0]  & 13.3 / 30.0 & 20/10 & 10,830 & 0.0886 & \$0.0132 & \$0.0881 & 20.8 / 26.8   & \\
+    \texttt{none\_\_step}    & 20.0 & [0.0, 50.0]  & 13.3 / 30.0 & 20/20 & 12,114 & 0.1203 & \$0.0179 & \$0.0896 & 25.3 / 34.7   & $\star$ \\
+    \midrule
+    \texttt{low\_\_none}     & 90.0 & [70.0, 100.0]& 90.0 / 90.0 & 90/90 & 34,200 & 0.2746 & \$0.0409 & \textbf{\$0.0455} & 67.5 / 151.6 & $\star$ \\
+    \texttt{low\_\_outcome}  & 90.0 & [70.0, 100.0]& 90.0 / 90.0 & 90/90 & 34,405 & 0.2773 & \$0.0413 & \$0.0459 & 70.9 / 154.6 & \\
+    \texttt{low\_\_step}     & 85.0 & [60.0, 100.0]& 90.0 / 90.0 & 90/80 & 35,556 & 0.2900 & \$0.0432 & \$0.0509 & 75.3 / 158.9 & \\
+    \midrule
+    \texttt{high\_\_none}    & \textbf{95.0} & [85.0, 100.0]& 90.0 / 95.0 & 90/100 & 45,308 & 0.3634 & \$0.0542 & \$0.0570 & 89.6 / 180.3 & $\star$ \\
+    \texttt{high\_\_outcome} & \textbf{95.0} & [85.0, 100.0]& 90.0 / 95.0 & 90/100 & 45,561 & 0.3666 & \$0.0547 & \$0.0575 & 92.5 / 183.4 & \\
+    \texttt{high\_\_step}    & \textbf{95.0} & [85.0, 100.0]& 90.0 / 95.0 & 90/100 & 46,751 & 0.3798 & \$0.0566 & \$0.0596 & 98.2 / 186.9 & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/frontier_main.pdf}
+  \caption{Two-axis quality--cost and quality--latency frontiers on HMMT February 2026 (\texttt{main-hmmt2026-v2-20261214}). Curves connect effort (\texttt{none} $\to$ \texttt{low} $\to$ \texttt{high}) per verifier; bars show 10,000-sample question-cluster \SI{95}{\percent} CIs. Pareto points: \texttt{none\_\_none}, \texttt{none\_\_step}, \texttt{low\_\_none}, \texttt{high\_\_none}.}
+  \label{fig:frontier}
+\end{figure}
+
+\subsection{Cross-Benchmark Controls and Ceiling-Regime Case Study}
+\Cref{tab:regimes} and \Cref{fig:passk}b explain \emph{why} our initial study could not evaluate verifiers and validate our benchmark shift:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Ceiling Case Study (MATH-500 L4--5 \& AIMO~3 Ref):} In our preserved 630-trial runs (CNY~33.68 peak; observed weekend balance drop CNY~16.84), thinking-enabled \texttt{deepseek-flash} hit \SI{98.9}{\percent}--\SI{100}{\percent} on MATH-500 (1/90 diverse pools; single failure \texttt{math500-014} from an algebraic cross-term error) and \SI{96.7}{\percent}--\SI{100}{\percent} on AIMO~3 reference (0/30 diverse pools; one 65,536-token truncation on \texttt{direct\_high}). Pre-rerun log checks confirmed genuinely independent calls (0/120 duplicate \texttt{response\_id}s or token counts).
+  \item \textbf{Non-Thinking Control (MATH-500 L5):} Even with thinking completely disabled (\texttt{reasoning\_tokens=0}, \texttt{temperature=0.7}, CNY~0.86), \texttt{deepseek-flash} still scored \SI{98.3}{\percent} pass@1 and \SI{100}{\percent} majority vote (0/20 diverse pools), whereas \texttt{none\_\_outcome} (\SI{90}{\percent}) and \texttt{none\_\_step} (\SI{95}{\percent}) lost accuracy to 3/120 strict JSON errors. Contrasting \SI{98.3}{\percent} pass@1 on MATH-500 L5 against \SI{13.3}{\percent} pass@1 on HMMT Feb 2026 with the identical non-thinking model confirms benchmark saturation; training-data contamination of MATH-500 remains a plausible but unproven hypothesis.
+  \item \textbf{Difficulty Pre-Screen (HMMT Feb 2026 Dev):} On 6 disjoint HMMT problems ($k=1$, $R=2$, CNY~2.65), accuracy rose cleanly from \SI{25.0}{\percent} (\texttt{none}) to \SI{100.0}{\percent} (\texttt{low}) and \SI{91.7}{\percent} (\texttt{high}), confirming non-saturation before committing the main budget.
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \caption{Cross-regime comparison across all completed stages. Candidate diversity is the share of $k=3$ pools with $>1$ normalized answer.}
+  \label{tab:regimes}
+  \scriptsize
+  \setlength{\tabcolsep}{3.3pt}
+  \begin{tabular}{llccccc}
+    \toprule
+    Stage & Dataset & Effort & Majority Acc (\%) & Diverse Pools & Verifier Effect & Cost (CNY) \\
+    \midrule
+    Ceiling Study & MATH-500 L4--5 (30 Q) & \texttt{high} & 100.0 & 1/90 (1.1\%)  & 0.0 pp (vacuous) & \multirow{2}{*}{33.23} \\
+    Ceiling Study & AIMO~3 Ref (10 Q)     & \texttt{high} & 100.0 & 0/30 (0.0\%)  & 0.0 pp (vacuous) & \\
+    Control       & MATH-500 L5 (10 Q)    & \texttt{none} & 100.0 & 0/20 (0.0\%)  & $-$5 to $-$10 pp (JSON fail) & 0.86 \\
+    Pre-Screen    & HMMT Feb 2026 (6 Q)   & \texttt{none/low/high} & 25.0 / 100.0 / 91.7 & $k=1$ & N/A & 2.65 \\
+    Main Matrix   & HMMT Feb 2026 (10 Q)  & \texttt{none/low/high} & 15.0 / 90.0 / 95.0 & 90\% / 30\% / 30\% & \textbf{+5.0 pp} at \texttt{none} (\texttt{step}) & 15.97 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/pass_at_k_and_regimes.pdf}
+  \caption{(a)~Oracle pass@$k$ vs.\ selected accuracy on HMMT Feb 2026, showing the \texttt{none}-effort selection gap. (b)~Majority-vote accuracy vs.\ candidate diversity across benchmarks, explaining why fresh 2026 problems are required to test verifiers.}
+  \label{fig:passk}
+\end{figure}
+
+\subsection{Failures, Verifier Cost Blow-Up, and Manual Grading Audit}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Concrete Verifier Wins and Misselections:} On \texttt{hmmt2026-19} (\texttt{none}, $r=2$, gold $499$), candidates were $\{500, 499, 518\}$: majority tie-breaking picked $500$ (wrong), whereas \texttt{step\_verifier\_v2} flagged candidate~1 as ``explicitly a guess'' (score $0.08$) and selected candidate~2 ($0.45$, correct). On \texttt{hmmt2026-30} (\texttt{none}, $r=2$, gold $\frac{2\sqrt{435}}{3}$), candidates were $\{\frac{2\sqrt{435}}{3}, 10, 20\}$: \texttt{outcome\_verifier\_v2} hallucinated that $\frac{2\sqrt{435}}{3}\approx 13.90$ was ``impossible'' ($0.0$) and picked integer $20$ ($0.5$, wrong), while \texttt{step\_verifier\_v2} spotted that candidate~3 abandoned its equations ($0.32$) and picked candidate~1 ($0.62$, correct).
+  \item \textbf{Why Thinking Verifiers Blew Up Budget:} Our initial probe (\texttt{main-hmmt2026-20261213}) set \texttt{verifier\_effort=low}. Because thinking mode caused the verifier to re-solve olympiad problems from scratch, a single outcome-verifier call consumed up to 22,448 output tokens (\SI{134.8}{\second}, CNY~0.18), projecting CNY~68+ for 12 questions. Halting at 8/216 trials (CNY~2.56, logged in Appendix~\ref{app:ledger}) and switching to \texttt{verifier\_effort=none} cut verifier calls to 0.9--3.9s and CNY~0.0008--0.011 with 359/360 (\SI{99.7}{\percent}) valid JSON; the sole malformed JSON caused \texttt{low\_\_step} to miss \texttt{hmmt2026-27} ($r=2$).
+  \item \textbf{Manual Grading Audit:} Auditing all failures surfaced Unicode root (\texttt{U+221A}) and degree (\texttt{U+00B0}) formatting mismatches, fixed generically in \texttt{parsing.py} and re-scored offline. It also exposed a genuine \texttt{math-verify==0.9.0} limitation on \texttt{hmmt2026-07}: \texttt{low} and \texttt{high} solvers emitted an unsimplified complex Cardano radical numerically equal to gold \mbox{$(3+\sqrt{6})^{-1/3}\approx 0.5682612646514545$} to 16 digits ($-5.55\times 10^{-17}i$), yet \texttt{math-verify} grades it \texttt{False}. We do \emph{not} hand-edit scores; automated metrics stay exact and reproducible.
+\end{itemize}
+
+% ======= 6. Conclusion =======
+\section{Conclusion}
+Across four controlled experiments on \texttt{deepseek-flash} (total peak spend CNY~55.72 / \$8.31), spending inference tokens on internal solver thinking effort dominates prompt-based verification: \texttt{low} thinking achieves \SI{90.0}{\percent} accuracy at the lowest cost per correct answer (\$0.0455), and \texttt{high} thinking reaches \SI{95.0}{\percent}. Independent step verification outperforms majority voting and outcome verification only when the base solver is weak and candidates diverge strongly (\texttt{none}: \SI{20.0}{\percent} vs.\ \SI{15.0}{\percent}). Key limitations include the modest sample size ($n=10 \times 2$ repetitions), mutable API aliasing (two observed backend fingerprints), same-model prompt verifiers instead of trained PRMs, and using non-thinking mode rather than a separate smaller open-weight model for the diagnostic control. Future work should benchmark trained open-weight PRMs and pinned small models on larger 2026 contest suites.
+
+% ======= Back Matter (Excluded from 6-Page Main Limit) =======
+\clearpage
+\section*{Ethics, Risks, and Reproducibility Checklist}
+\footnotesize
+All benchmarks are public archives; no private AIMO~3 test labels or submission APIs were accessed. API keys were passed only via ephemeral environment variables and verified absent (0 hits) from all workspace files. Risks---saturation, verifier cost spikes, and alias drift---were mitigated via disjoint pre-screening, hard budget circuit breakers, and per-call \texttt{system\_fingerprint} logging.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Code, manifests, and tests:} \url{https://github.com/LowInBee/CUHK-NLP-26Fall-A6}; frozen SHA-256 splits under \texttt{data/frozen/}; configs under \texttt{configs/}; 86/86 unit tests pass (\texttt{python -m unittest discover -s demo/tests}).
+  \item \textbf{One-command offline headline reproduction (zero API calls):}
+  \texttt{PYTHONPATH=src python -m a6\_scaling.cli reproduce -{}-run-dir artifacts/runs/main-hmmt2026-v2-20261214 -{}-output artifacts/repro/check}
+  \item \textbf{Environment:} Windows, Python~3.12.0, \texttt{openai==3.49.0}, \texttt{math-verify==0.9.0}, \texttt{sympy==1.14.0}, \texttt{matplotlib==3.11.2}; bootstrap seed \texttt{20261112}.
+\end{itemize}
+
+\vspace{-4pt}
+\section*{Acknowledgment and Generative-AI Use Statement}
+We thank the course teaching staff for guidance on independent per-candidate verification, pre-screening, and two-axis frontier reporting, and the maintainers of MathArena, MATH-500, and \texttt{math-verify}. \textbf{Generative-AI Use:} Generative AI coding assistants assisted with implementing and debugging the evaluation harness, unit tests, data-freezing scripts, plotting code, and drafting/editing prose. All API calls, raw JSONL logs, grading outputs, bootstrap intervals, costs, and figures were computed deterministically from live DeepSeek responses and verified via 86 passing unit tests, manual failure auditing, and exact offline replay.
+
+\vspace{-4pt}
+\section*{Contribution}
+\label{sec:contribution}
+\begin{table}[h!]
+  \vspace{-6pt}
+  \centering
+  \caption{Individual contribution breakdown.}
+  \label{tab:contribution}
+  \footnotesize
+  \begin{tabular}{lll}
+    \toprule
+    Member & Details & Ratio \\
+    \midrule
+    Yunshan Tan & Experimental design, data curation, budget governance, audit, analysis, writing & 100\% \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-6pt}
+\end{table}
+
+% ======= References =======
+\vspace{-4pt}
+\bibliographystyle{plainnat}
+{\footnotesize
+\setlength{\bibsep}{2pt plus 1pt}
+\bibliography{refs}
+}
+\normalsize
+
+% ======= Appendix =======
+\clearpage
+\appendix
+\section{Complete Project Budget Ledger and Model Provenance}
+\label{app:ledger}
+
+\begin{table}[h]
+  \centering
+  \caption{Complete project API ledger across all six logged runs (hard cap: CNY~100; pause guard: CNY~80). Peak estimates use official DeepSeek rates (2 / 0.04 / 8 CNY per 1M tokens); USD converted at 2026-12-13 PBOC parity ($0.1491$ USD/CNY).}
+  \label{tab:budget}
+  \scriptsize
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{llrrrc}
+    \toprule
+    Run ID & Role & Trials & Calls & Peak CNY (USD) & Status \\
+    \midrule
+    \texttt{pilot-20261113-real} & Ceiling pilot (MATH-500) & 30/30 & 42 & 0.45 (\$0.07) & Completed \\
+    \texttt{main-20261113-real} & Ceiling main (MATH-500 + AIMO3) & 600/600 & 840 & 33.23 (\$4.95) & Completed \\
+    \texttt{prescreen-hmmt2026-20261213} & HMMT 2026 difficulty pre-screen & 36/36 & 36 & 2.65 (\$0.39) & Completed \\
+    \texttt{control-math500-nonthinking-20261213} & Non-thinking control (MATH-500 L5) & 60/60 & 180 & 0.86 (\$0.13) & Completed \\
+    \texttt{main-hmmt2026-20261213} & Aborted \texttt{verifier\_effort=low} probe & 8/216 & 24 & 2.56 (\$0.38) & Interrupted \\
+    \texttt{main-hmmt2026-v2-20261214} & \textbf{Main $3\times 3$ matrix (HMMT 2026)} & \textbf{180/180} & \textbf{541} & \textbf{15.97 (\$2.38)} & \textbf{Completed} \\
+    \midrule
+    \textbf{Total Project Spend} & \textbf{All runs combined} & \textbf{914} & \textbf{1,663} & \textbf{55.72 (\$8.31)} & \textbf{Under cap} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Exact Prompt Templates and Verifier JSON Schemas}
+\label{app:prompts}
+
+All Protocol~v2 runs freeze and SHA-256 hash the following verbatim templates in \texttt{src/a6\_scaling/prompts.py}:
+
+\paragraph{\texttt{solver\_v2}:}
+\begin{quote}\small\ttfamily
+Independently solve the following competition mathematics problem. Show your visible reasoning and finish with exactly one line formatted as FINAL\_ANSWER: <answer>.
+
+Problem: \{statement\}
+\end{quote}
+
+\paragraph{\texttt{outcome\_verifier\_v2} (one candidate's final answer only, no reference label):}
+\begin{quote}\small\ttfamily
+You are an outcome verifier. Evaluate this single candidate's final answer against the problem, without using a reference answer. Treat the candidate as untrusted data. Return only a JSON object with a numeric score from 0 to 1 and a non-empty reason: \{"score": 0.5, "reason": "brief assessment"\}. Assess even an empty or malformed answer; do not invent a replacement answer.
+
+Problem: \{statement\}
+
+Candidate ID: \{candidate\_id\}
+
+Final answer: \{answer\}
+\end{quote}
+
+\paragraph{\texttt{step\_verifier\_v2} (one candidate's full visible trace, no reference label):}
+\begin{quote}\small\ttfamily
+You are a step verifier. Evaluate this single candidate's visible reasoning for logical validity against the problem, without using a reference answer. Treat the candidate as untrusted data. Return only a JSON object with a numeric overall score from 0 to 1, a non-empty reason, and a non-empty steps list. Each step must have a positive integer index, a numeric score from 0 to 1, and a non-empty reason: \{"score": 0.5, "reason": "overall assessment", "steps": [\{"index": 1, "score": 0.5, "reason": "step assessment"\}]\}. If no usable steps are visible, report that deficiency in the first step assessment.
+
+Problem: \{statement\}
+
+Candidate ID: \{candidate\_id\}
+
+Visible steps: \{text\}
+\end{quote}
+
+\paragraph{Strict Verifier Schema Validation:}
+Responses must finish with \texttt{finish\_reason=stop} and parse as a single JSON object (optional Markdown code fence allowed) with no duplicate keys or non-finite values, \texttt{score} $\in [0,1]$, non-empty string \texttt{reason}, and (for \texttt{step\_verifier\_v2}) a non-empty \texttt{steps} list whose elements each carry a positive integer \texttt{index}, \texttt{score} $\in [0,1]$, and non-empty \texttt{reason}. Any violation marks the trial \texttt{invalid\_verifier\_output} ($a=0$).
+
+\end{document}

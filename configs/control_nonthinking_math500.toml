@@ -1,0 +1,64 @@
+[dataset]
+source = "math500_control_l5"
+question_file = "data/frozen/math500_level45_questions.jsonl"
+answer_file = "data/frozen/math500_level45_answers.jsonl"
+split = "diagnostic_control"
+question_ids = [
+  "math500-016",
+  "math500-017",
+  "math500-019",
+  "math500-021",
+  "math500-022",
+  "math500-023",
+  "math500-024",
+  "math500-025",
+  "math500-026",
+  "math500-029",
+]
+
+[run]
+repetitions = 2
+conditions = ["self_consistency_3", "outcome_verifier", "step_verifier"]
+max_concurrency = 3
+retry_transport_once = true
+output_root = "artifacts/runs"
+
+[matrix]
+solver_efforts = ["none"]
+verifier_strengths = ["none", "outcome", "step"]
+verifier_effort = "none"
+candidate_count = 3
+pass_k = [1, 2, 3]
+share_candidates_across_verifiers = true
+
+[api]
+mock_api = false
+model = "deepseek-flash"
+model_version = "DeepSeek-V4.1-Flash-1017 (alias deepseek-flash, thinking disabled; response system_fingerprint logged per call)"
+pinned_model = false
+base_url = "https://api.deepseek.com"
+top_p = 1.0
+temperature = 0.7
+temperature_supported = true
+seed_supported = false
+sampling_capability_source = "https://api-docs.deepseek.com/api/create-chat-completion/ (non-thinking mode supports temperature in [0, 2]; verified 2026-12-13)"
+timeout_seconds = 300
+
+[api.reasoning_effort]
+self_consistency_3 = "none"
+outcome_verifier = "none"
+step_verifier = "none"
+
+[budget]
+hard_limit_cny = 100
+pause_at_cny = 80
+no_new_batch_at_cny = 90
+price_snapshot = "data/frozen/price_snapshot.json"
+usd_per_cny = "0.1491"
+fx_date = "2026-12-13"
+fx_source = "PBOC USD/CNY central parity 6.7057 on 2026-12-13 (1 / 6.7057 = 0.1491 USD/CNY)"
+
+[scoring]
+answer_format = "math"
+invalid_is_wrong = true
+math_evaluator = "math-verify==0.9.0"

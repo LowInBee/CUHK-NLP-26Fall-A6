@@ -1,0 +1,54 @@
+[dataset]
+source = "demo"
+question_file = "demo/fixtures/questions.jsonl"
+answer_file = "demo/fixtures/answers.jsonl"
+split = "dev"
+question_ids = ["dev-q01", "dev-q02"]
+
+[run]
+repetitions = 2
+conditions = ["self_consistency_3", "outcome_verifier", "step_verifier"]
+max_concurrency = 3
+retry_transport_once = true
+output_root = "demo/.tmp/matrix_runs"
+
+[matrix]
+solver_efforts = ["low", "high"]
+verifier_strengths = ["none", "outcome", "step"]
+verifier_effort = "high"
+candidate_count = 3
+seeds = [17, 29]
+pass_k = [1, 2, 3]
+
+[api]
+mock_api = true
+model = "mock-a6-v2"
+model_version = "mock-a6-v2"
+pinned_model = true
+base_url = "https://api.deepseek.com"
+top_p = 1.0
+temperature = 0.7
+temperature_supported = true
+seed_supported = true
+sampling_capability_source = "Offline mock only; does not assert support in the DeepSeek API"
+timeout_seconds = 180
+
+[api.reasoning_effort]
+self_consistency_3 = "high"
+outcome_verifier = "high"
+step_verifier = "high"
+
+[budget]
+hard_limit_cny = 100
+pause_at_cny = 80
+no_new_batch_at_cny = 90
+price_snapshot = "demo/fixtures/price_snapshot.json"
+external_spend_cny = "0"
+prior_run_dirs = []
+usd_per_cny = "0.14"
+fx_date = "2026-12-02"
+fx_source = "Synthetic test conversion, not a market exchange rate"
+
+[scoring]
+answer_format = "integer"
+invalid_is_wrong = true

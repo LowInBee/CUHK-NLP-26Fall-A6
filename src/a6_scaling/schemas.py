@@ -41,6 +41,12 @@ class CallRecord:
     system_fingerprint: str | None = None
     reasoning_effort: str | None = None
     top_p: float = 1.0
+    seed: int | None = None
+    request_seed: int | None = None
+    temperature: float | None = None
+    sample_count: int = 1
+    request_parameters: dict[str, Any] = field(default_factory=dict)
+    model_version: str | None = None
     prompt_version: str = ""
     prompt_sha256: str = ""
     input_tokens: int = 0
@@ -83,6 +89,16 @@ class TrialResult:
     output_tokens: int = 0
     total_cost_cny: str = "0"
     failure_category: str | None = None
+    strategy: str = ""
+    solver_effort: str = ""
+    verifier_strength: str = "none"
+    seed: int | None = None
+    candidate_count: int = 1
+    candidate_correct: dict[str, bool] = field(default_factory=dict)
+    candidate_scores: dict[str, float | None] = field(default_factory=dict)
+    verifier_details: dict[str, dict[str, Any]] = field(default_factory=dict)
+    reasoning_tokens: int = 0
+    total_cost_usd: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

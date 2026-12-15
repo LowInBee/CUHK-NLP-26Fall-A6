@@ -39,10 +39,10 @@ htmlcov/
 .ipynb_checkpoints/
 
 # ============================================================
-# 本项目的运行产物（结构可复现，结果不进仓库）
+# 本项目的运行产物
 # ============================================================
-# 真实实验的 run 目录：manifest / api_calls.jsonl / metrics / plots
-artifacts/runs/
+# 真实实验的 run 目录（artifacts/runs/、artifacts/repro/）需要进仓库：
+# 论文中的一条命令离线复现依赖这些 api_calls.jsonl / manifest 日志。
 # 冒烟测试与 pytest 的临时输出
 demo/.tmp/
 demo/.cache/

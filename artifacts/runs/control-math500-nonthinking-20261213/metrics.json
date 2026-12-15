@@ -1,0 +1,198 @@
+{
+  "accuracy_definition": "Final selected-answer accuracy over completed and failed trials; failed counts as incorrect.",
+  "completed_count": 60,
+  "cost_unresolved": false,
+  "datasets": [
+    "math500"
+  ],
+  "failed_count": 0,
+  "fx_date": "2026-12-13",
+  "fx_source": "PBOC USD/CNY central parity 6.7057 on 2026-12-13 (1 / 6.7057 = 0.1491 USD/CNY)",
+  "matrix": {
+    "candidate_count": 3,
+    "pass_k": [
+      1,
+      2,
+      3
+    ],
+    "share_candidates_across_verifiers": true,
+    "solver_efforts": [
+      "none"
+    ],
+    "verifier_effort": "none",
+    "verifier_strengths": [
+      "none",
+      "outcome",
+      "step"
+    ]
+  },
+  "methods": {
+    "none__none": {
+      "accuracy": 1.0,
+      "accuracy_ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.0,
+        0.0
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 20,
+      "cost_cny_per_correct": 0.0237304,
+      "cost_cny_per_question": 0.0237304,
+      "cost_usd_per_correct": 0.0035381999999999996,
+      "cost_usd_per_question": 0.0035381999999999996,
+      "dataset": "math500",
+      "failed_count": 0,
+      "input_tokens_per_question": 336.0,
+      "latency_p50_seconds": 7.208287000656128,
+      "latency_p95_seconds": 17.790573048591614,
+      "method": "none__none",
+      "observed_count": 20,
+      "output_tokens_per_question": 2882.3,
+      "pareto_frontier": true,
+      "parse_failure_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.9833333333333334,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 1.0
+      },
+      "seed_accuracy": {
+        "null": 1.0
+      },
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "none"
+    },
+    "none__outcome": {
+      "accuracy": 0.9,
+      "accuracy_ci_95": [
+        0.7,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.20000000000000007,
+        0.09999999999999998
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 18,
+      "cost_cny_per_correct": 0.02959233333333333,
+      "cost_cny_per_question": 0.0266331,
+      "cost_usd_per_correct": 0.004412,
+      "cost_usd_per_question": 0.0039708,
+      "dataset": "math500",
+      "failed_count": 0,
+      "input_tokens_per_question": 880.35,
+      "latency_p50_seconds": 11.48467145729228,
+      "latency_p95_seconds": 21.98962304857705,
+      "method": "none__outcome",
+      "observed_count": 20,
+      "output_tokens_per_question": 3121.45,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.1,
+      "pass_at_k": {
+        "1": 0.9833333333333334,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 0.0,
+      "repetition_accuracy": {
+        "1": 0.9,
+        "2": 0.9
+      },
+      "seed_accuracy": {
+        "null": 0.9
+      },
+      "solver_effort": "none",
+      "strategy": "outcome_verifier",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "outcome"
+    },
+    "none__step": {
+      "accuracy": 0.95,
+      "accuracy_ci_95": [
+        0.85,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.09999999999999998,
+        0.050000000000000044
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 19,
+      "cost_cny_per_correct": 0.04219994736842105,
+      "cost_cny_per_question": 0.04008995,
+      "cost_usd_per_correct": 0.006292052631578947,
+      "cost_usd_per_question": 0.0059774500000000005,
+      "dataset": "math500",
+      "failed_count": 0,
+      "input_tokens_per_question": 3938.6,
+      "latency_p50_seconds": 14.898500016206526,
+      "latency_p95_seconds": 34.21818792139675,
+      "method": "none__step",
+      "observed_count": 20,
+      "output_tokens_per_question": 4043.85,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.05,
+      "pass_at_k": {
+        "1": 0.9833333333333334,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 0.9
+      },
+      "seed_accuracy": {
+        "null": 0.95
+      },
+      "solver_effort": "none",
+      "strategy": "step_verifier",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "step"
+    }
+  },
+  "mock_api": false,
+  "observed_count": 60,
+  "pareto_frontier_valid": true,
+  "pass_at_k_definition": "Oracle candidate coverage: mean per-question/per-repetition 1-C(n-c,k)/C(n,k), not selected-answer accuracy.",
+  "prior_spend_cny": "36.329199",
+  "project_total_cost_cny": "37.189054",
+  "protocol_version": 2,
+  "run_completed": true,
+  "run_id": "control-math500-nonthinking-20261213",
+  "status": "completed",
+  "total_cost_cny": "0.859855",
+  "unknown_cost_cny": "0.000000",
+  "unobserved_count": 0,
+  "usd_per_cny": 0.1491
+}

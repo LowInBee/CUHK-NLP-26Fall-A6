@@ -3,7 +3,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import math
 import tomllib
+from datetime import date
+from urllib.parse import urlparse
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
@@ -117,10 +120,11 @@ def load_config(path: str | Path) -> Config:
         raise ValueError("[budget].price_snapshot must be explicit")
     if api["mock_api"] and not str(api["model"]).strip():
         raise ValueError("Mock mode still requires an explicit model")
-    if not api["mock_api"] and api["base_url"] != "https://api.deepseek.com":
-        raise ValueError("Real API mode requires https://api.deepseek.com")
-    if api["model"] != "deepseek-flash":
-        raise ValueError("This experiment is fixed to model deepseek-flash")
+    endpoint = urlparse(api["base_url"])
+    if not api["mock_api"] and (endpoint.scheme != "https" or not endpoint.hostname or endpoint.username or endpoint.password):
+        raise ValueError("Real API mode requires an HTTPS endpoint without embedded credentials")
+    if not isinstance(api["model"], str) or not api["model"].strip():
+        raise ValueError("An explicit model identifier is required")
     conditions = run["conditions"]
     if not conditions or any(condition not in CONDITIONS for condition in conditions):
         raise ValueError(f"Unsupported condition; expected only {CONDITIONS}")
@@ -128,8 +132,8 @@ def load_config(path: str | Path) -> Config:
     if not isinstance(reasoning_effort, dict):
         raise ValueError("Missing [api.reasoning_effort]")
     for condition in conditions:
-        if reasoning_effort.get(condition) not in {"low", "high"}:
-            raise ValueError(f"[api.reasoning_effort].{condition} must be 'low' or 'high'")
+        if reasoning_effort.get(condition) not in {"none", "low", "high"}:
+            raise ValueError(f"[api.reasoning_effort].{condition} must be 'none', 'low', or 'high'")
     if scoring["answer_format"] in {"math", "mixed"} or "math500" in str(dataset["source"]).lower():
         if scoring.get("math_evaluator") != MATH_EVALUATOR:
             raise ValueError(f"MATH scoring requires [scoring].math_evaluator = {MATH_EVALUATOR!r}")
@@ -137,8 +141,11 @@ def load_config(path: str | Path) -> Config:
             raise ValueError(f"{MATH_EVALUATOR} must be installed for MATH scoring")
     if int(run["repetitions"]) < 1:
         raise ValueError("repetitions must be positive")
-    if float(api["top_p"]) != 1.0:
-        raise ValueError("top_p must be 1.0")
+    if not 1 <= int(run["max_concurrency"]) <= 3:
+        raise ValueError("max_concurrency must be between 1 and 3")
+    if not 0 < float(api["top_p"]) <= 1:
+        raise ValueError("top_p must be in (0, 1]")
+    validate_experiment(raw)
     question_ids = dataset.get("question_ids", [])
     if not isinstance(question_ids, list):
         raise ValueError("[dataset].question_ids must be a list")
@@ -149,6 +156,63 @@ def load_config(path: str | Path) -> Config:
     config = Config(root, source_path, raw, dataset, run, api, budget, scoring)
     validate_price_snapshot(config, require_exists=True)
     return config
+
+
+def validate_experiment(raw: dict[str, Any]) -> None:
+    api, budget = raw["api"], raw["budget"]
+    for capability in ("seed_supported", "temperature_supported", "thinking_enabled", "pinned_model"):
+        if capability in api and not isinstance(api[capability], bool):
+            raise ValueError(f"[api].{capability} must be boolean")
+    if "temperature" in api:
+        temperature = api["temperature"]
+        if isinstance(temperature, bool) or not isinstance(temperature, (int, float)) or not math.isfinite(temperature) or not 0 <= temperature <= 2:
+            raise ValueError("temperature must be a finite number in [0, 2]")
+        if not api.get("temperature_supported", False):
+            raise ValueError("temperature requires temperature_supported=true after checking the provider")
+    if api.get("pinned_model") and not api.get("model_version"):
+        raise ValueError("Pinned models require an explicit model_version record")
+    if not api["mock_api"] and (api.get("seed_supported") or api.get("temperature_supported")) and not api.get("sampling_capability_source"):
+        raise ValueError("Record sampling_capability_source before asserting real API sampling support")
+    thresholds = [Decimal(str(budget[key])) for key in ("pause_at_cny", "no_new_batch_at_cny", "hard_limit_cny")]
+    if any(not value.is_finite() for value in thresholds) or not 0 < thresholds[0] <= thresholds[1] <= thresholds[2]:
+        raise ValueError("Budget thresholds must be positive, finite and ordered")
+    external = Decimal(str(budget.get("external_spend_cny", "0")))
+    if not external.is_finite() or external < 0:
+        raise ValueError("external_spend_cny must be finite and non-negative")
+    if not isinstance(budget.get("prior_run_dirs", []), list):
+        raise ValueError("prior_run_dirs must be a list of run directories")
+    if "usd_per_cny" in budget:
+        rate = Decimal(str(budget["usd_per_cny"]))
+        if not rate.is_finite() or rate <= 0 or not budget.get("fx_source"):
+            raise ValueError("USD conversion requires a positive rate and fx_source")
+        date.fromisoformat(str(budget["fx_date"]))
+    matrix = raw.get("matrix")
+    if matrix is None:
+        return
+    for field, allowed in (("solver_efforts", {"none", "low", "high"}), ("verifier_strengths", {"none", "outcome", "step"})):
+        values = matrix.get(field)
+        if not isinstance(values, list) or not values or any(value not in allowed for value in values) or len(set(values)) != len(values):
+            raise ValueError(f"Invalid [matrix].{field}")
+    if matrix.get("verifier_effort") not in {"none", "low", "high"}:
+        raise ValueError("matrix.verifier_effort must be none, low, or high")
+    if "share_candidates_across_verifiers" in matrix and not isinstance(matrix["share_candidates_across_verifiers"], bool):
+        raise ValueError("matrix.share_candidates_across_verifiers must be boolean")
+    count = matrix.get("candidate_count")
+    if type(count) is not int or count < 1:
+        raise ValueError("matrix.candidate_count must be a positive integer")
+    seeds = matrix.get("seeds")
+    if seeds is not None:
+        if not isinstance(seeds, list) or len(seeds) < 2 or any(type(seed) is not int or not 0 <= seed < 2**31 for seed in seeds) or len(set(seeds)) != len(seeds):
+            raise ValueError("A matrix requires at least two distinct integer sampling seeds")
+        if not api.get("seed_supported", False):
+            raise ValueError("Matrix seeds require seed_supported=true; repetitions are not sampling seeds")
+        if int(raw["run"]["repetitions"]) != len(seeds):
+            raise ValueError("run.repetitions must equal the number of matrix seeds")
+    elif int(raw["run"]["repetitions"]) < 2:
+        raise ValueError("An unseeded matrix requires run.repetitions >= 2")
+    ks = matrix.get("pass_k")
+    if not isinstance(ks, list) or not ks or any(type(k) is not int or not 1 <= k <= count for k in ks) or len(set(ks)) != len(ks):
+        raise ValueError("matrix.pass_k must contain distinct integers between 1 and candidate_count")
 
 
 def load_price_snapshot(config: Config) -> PriceSnapshot:
@@ -192,6 +256,8 @@ def load_price_snapshot(config: Config) -> PriceSnapshot:
 def validate_price_snapshot(config: Config, require_exists: bool = True) -> None:
     if require_exists:
         snapshot = load_price_snapshot(config)
+        if not config.mock_api and snapshot.source == "mock":
+            raise ValueError("Real API mode cannot use a mock price snapshot")
         if config.mock_api and (
             snapshot.source != "mock"
             or any(
@@ -209,7 +275,10 @@ def validate_price_snapshot(config: Config, require_exists: bool = True) -> None
 def api_key_required(config: Config) -> str:
     if config.mock_api:
         raise RuntimeError("Mock mode must not request an API key")
-    key = os.environ.get("DEEPSEEK_API_KEY")
+    variable = config.api.get("api_key_env", "DEEPSEEK_API_KEY")
+    if config.api.get("base_url") != "https://api.deepseek.com" and "api_key_env" not in config.api:
+        raise ValueError("A different API endpoint requires an explicit api_key_env")
+    key = os.environ.get(variable)
     if not key:
-        raise RuntimeError("DEEPSEEK_API_KEY is required for real API mode")
+        raise RuntimeError(f"{variable} is required for real API mode")
     return key

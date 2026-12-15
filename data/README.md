@@ -19,8 +19,17 @@ The current workspace contains:
 - `frozen/dataset_manifest.json`: source URLs, SHA-256 hashes, and selection
   notes.
 - `frozen/price_snapshot.json`: conservative peak pricing snapshot for
-  offline config validation; re-verify it against the official provider price
-  page before any real API run.
+  CNY 2/CNY 0.04/CNY 8 per million uncached-input/cached-input/output tokens,
+  verified against the official provider price page on 2026-11-14 UTC.
+  Re-verify it before any later real API run.
+- `raw/matharena_hmmt_feb_2026.jsonl` and `raw/matharena_aime_2026.jsonl`:
+  public MathArena 2026 competition math sets from Hugging Face
+  (`MathArena/hmmt_feb_2026` and `MathArena/aime_2026`).
+- `frozen/hmmt2026_prescreen_questions.jsonl` / `hmmt2026_prescreen_answers.jsonl`
+  (6 disjoint problems) and `frozen/hmmt2026_main_questions.jsonl` /
+  `hmmt2026_main_answers.jsonl` (16 disjoint hard problems), each with its own
+  `*_manifest.json` SHA-256 record so the original `dataset_manifest.json` is
+  untouched.
 
 The frozen fallback contains 30 MATH-500 level 4-5 items (15 per level) and
 10 AIMO 3 reference problems. Use `configs/math500.toml` and

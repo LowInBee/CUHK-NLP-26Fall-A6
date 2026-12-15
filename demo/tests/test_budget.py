@@ -40,6 +40,13 @@ class BudgetTests(unittest.TestCase):
         budget.add_confirmed(Decimal(10))
         self.assertEqual(budget.state(), "failed_budget")
 
+    def test_deepseek_cache_usage(self):
+        _, _, total = calculate_cost(
+            {"prompt_tokens": 1000000, "completion_tokens": 1000000, "prompt_cache_hit_tokens": 100000},
+            self.price,
+        )
+        self.assertEqual(total, Decimal("9.82"))
+
     def test_safe_rejection_retries_once_with_linked_call(self):
         root = Path(__file__).resolve().parents[2]
         run_id = f"unittest-retry-{uuid.uuid4().hex[:8]}"
@@ -55,7 +62,7 @@ class BudgetTests(unittest.TestCase):
                 if self.calls == 1:
                     raise ClientError("rejected before execution", retryable=True, http_status=400)
                 text = (
-                    "SELECTED_CANDIDATE: candidate-1\nCONFIDENCE: 0.9\nCRITERION: mock"
+                    '{"score": 0.9, "reason": "mock", "steps": [{"index": 1, "score": 0.9, "reason": "mock"}]}'
                     if role == "verifier"
                     else "FINAL_ANSWER: 42"
                 )
@@ -74,7 +81,7 @@ class BudgetTests(unittest.TestCase):
             run_dir = run_new(root / "configs" / "dev.toml", run_id)
 
         calls = [json.loads(line) for line in (run_dir / "api_calls.jsonl").read_text(encoding="utf-8").splitlines()]
-        self.assertEqual(len(calls), 15)
+        self.assertEqual(len(calls), 35)
         self.assertEqual(calls[0]["error_type"], "client_error")
         self.assertFalse(calls[0]["retry_of_call_id"])
         self.assertEqual(calls[1]["attempt_index"], 1)

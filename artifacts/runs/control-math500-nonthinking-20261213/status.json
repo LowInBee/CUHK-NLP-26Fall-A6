@@ -1,0 +1,15 @@
+{
+  "active_calls": [],
+  "completed_trials": 60,
+  "last_completed_trial_id": "math500-029__none__step__r2",
+  "last_error": null,
+  "prior_spend_cny": "36.329199",
+  "project_total_cost_cny": "37.189054",
+  "run_id": "control-math500-nonthinking-20261213",
+  "status": "completed",
+  "total_cost_cny": "0.859855",
+  "total_trials": 60,
+  "unknown_cost_cny": "0.000000",
+  "unknown_cost_resolved": true,
+  "updated_at_utc": "2026-12-14T08:31:32.752792Z"
+}

@@ -3,7 +3,7 @@ source = "math500"
 question_file = "data/frozen/math500_level45_questions.jsonl"
 answer_file = "data/frozen/math500_level45_answers.jsonl"
 split = "pilot"
-question_ids = ["math500-001", "math500-002", "math500-003", "math500-004"]
+question_ids = ["math500-001", "math500-004", "math500-007", "math500-019", "math500-024", "math500-029"]
 
 [run]
 repetitions = 1
@@ -17,7 +17,7 @@ mock_api = false
 model = "deepseek-flash"
 base_url = "https://api.deepseek.com"
 top_p = 1.0
-timeout_seconds = 180
+timeout_seconds = 900
 
 [api.reasoning_effort]
 direct_low = "low"

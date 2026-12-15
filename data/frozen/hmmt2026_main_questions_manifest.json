@@ -1,0 +1,28 @@
+{
+  "source": "https://huggingface.co/datasets/MathArena/hmmt_feb_2026",
+  "raw_file": "data/raw/matharena_hmmt_feb_2026.jsonl",
+  "raw_sha256": "9e4d6705f37ee60cffe6b4151e16559f1f13a415c471a40611c6fe72587445b9",
+  "question_file": "data/frozen/hmmt2026_main_questions.jsonl",
+  "answer_file": "data/frozen/hmmt2026_main_answers.jsonl",
+  "question_sha256": "ac3a69b311d72dc57f094ff2e9737e1a669d770f64fb5abd1b4c85e7ac47bf77",
+  "answer_sha256": "a2b76bc0a1316947fb44b5df414de758233c9397c7845003cd2d8a60081d36f6",
+  "question_count": 16,
+  "question_ids": [
+    "hmmt2026-06",
+    "hmmt2026-07",
+    "hmmt2026-09",
+    "hmmt2026-10",
+    "hmmt2026-14",
+    "hmmt2026-16",
+    "hmmt2026-17",
+    "hmmt2026-19",
+    "hmmt2026-20",
+    "hmmt2026-26",
+    "hmmt2026-27",
+    "hmmt2026-29",
+    "hmmt2026-30",
+    "hmmt2026-31",
+    "hmmt2026-32",
+    "hmmt2026-33"
+  ]
+}

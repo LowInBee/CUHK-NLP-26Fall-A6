@@ -1,0 +1,261 @@
+{
+  "cost_unresolved": false,
+  "datasets": [
+    "aimo3_reference",
+    "math500"
+  ],
+  "methods": {
+    "aimo3_reference::direct_high": {
+      "accuracy": 0.9666666666666667,
+      "accuracy_ci_95": [
+        0.9,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.06666666666666665,
+        0.033333333333333326
+      ],
+      "cost_cny_per_question": 0.17756982133333332,
+      "dataset": "aimo3_reference",
+      "input_tokens_per_question": 239.7,
+      "latency_p50_seconds": 102.69499999999971,
+      "latency_p95_seconds": 329.66295000000656,
+      "method": "direct_high",
+      "output_tokens_per_question": 22144.6,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.03333333333333333,
+      "repetition_accuracy": {
+        "1": 0.9,
+        "2": 1.0,
+        "3": 1.0
+      }
+    },
+    "aimo3_reference::direct_low": {
+      "accuracy": 1.0,
+      "accuracy_ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.0,
+        0.0
+      ],
+      "cost_cny_per_question": 0.11543956533333333,
+      "dataset": "aimo3_reference",
+      "input_tokens_per_question": 244.7,
+      "latency_p50_seconds": 67.03899999999703,
+      "latency_p95_seconds": 212.9083999999907,
+      "method": "direct_low",
+      "output_tokens_per_question": 14377.133333333333,
+      "pareto_frontier": true,
+      "parse_failure_rate": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      }
+    },
+    "aimo3_reference::outcome_verifier": {
+      "accuracy": 1.0,
+      "accuracy_ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.0,
+        0.0
+      ],
+      "cost_cny_per_question": 0.59691568,
+      "dataset": "aimo3_reference",
+      "input_tokens_per_question": 1026.0,
+      "latency_p50_seconds": 113.08654899310932,
+      "latency_p95_seconds": 429.7939147353171,
+      "method": "outcome_verifier",
+      "output_tokens_per_question": 74401.73333333334,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      }
+    },
+    "aimo3_reference::self_consistency_3": {
+      "accuracy": 1.0,
+      "accuracy_ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.0,
+        0.0
+      ],
+      "cost_cny_per_question": 0.5811601466666667,
+      "dataset": "aimo3_reference",
+      "input_tokens_per_question": 725.1,
+      "latency_p50_seconds": 110.59004640579224,
+      "latency_p95_seconds": 414.5689147353172,
+      "method": "self_consistency_3",
+      "output_tokens_per_question": 72488.73333333334,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      }
+    },
+    "aimo3_reference::step_verifier": {
+      "accuracy": 1.0,
+      "accuracy_ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.0,
+        0.0
+      ],
+      "cost_cny_per_question": 0.6452945146666667,
+      "dataset": "aimo3_reference",
+      "input_tokens_per_question": 2433.5,
+      "latency_p50_seconds": 164.44601094722748,
+      "latency_p95_seconds": 453.7424120343283,
+      "method": "step_verifier",
+      "output_tokens_per_question": 80096.2,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      }
+    },
+    "math500::direct_high": {
+      "accuracy": 1.0,
+      "accuracy_ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.0,
+        0.0
+      ],
+      "cost_cny_per_question": 0.009399695111111111,
+      "dataset": "math500",
+      "input_tokens_per_question": 156.63333333333333,
+      "latency_p50_seconds": 3.444999999999709,
+      "latency_p95_seconds": 17.965099999994706,
+      "method": "direct_high",
+      "output_tokens_per_question": 1140.3333333333333,
+      "pareto_frontier": true,
+      "parse_failure_rate": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      }
+    },
+    "math500::direct_low": {
+      "accuracy": 0.9888888888888889,
+      "accuracy_ci_95": [
+        0.9666666666666667,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.022222222222222254,
+        0.011111111111111072
+      ],
+      "cost_cny_per_question": 0.006176649777777778,
+      "dataset": "math500",
+      "input_tokens_per_question": 161.63333333333333,
+      "latency_p50_seconds": 2.6410000000032596,
+      "latency_p95_seconds": 9.643250000000261,
+      "method": "direct_low",
+      "output_tokens_per_question": 736.8777777777777,
+      "pareto_frontier": true,
+      "parse_failure_rate": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 0.9666666666666667,
+        "3": 1.0
+      }
+    },
+    "math500::outcome_verifier": {
+      "accuracy": 1.0,
+      "accuracy_ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.0,
+        0.0
+      ],
+      "cost_cny_per_question": 0.028649292444444443,
+      "dataset": "math500",
+      "input_tokens_per_question": 698.9555555555555,
+      "latency_p50_seconds": 6.08068008137343,
+      "latency_p95_seconds": 41.34135108166156,
+      "method": "outcome_verifier",
+      "output_tokens_per_question": 3427.677777777778,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      }
+    },
+    "math500::self_consistency_3": {
+      "accuracy": 1.0,
+      "accuracy_ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.0,
+        0.0
+      ],
+      "cost_cny_per_question": 0.024242374222222224,
+      "dataset": "math500",
+      "input_tokens_per_question": 475.9,
+      "latency_p50_seconds": 3.9156805276870728,
+      "latency_p95_seconds": 23.425944972038256,
+      "method": "self_consistency_3",
+      "output_tokens_per_question": 2924.911111111111,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      }
+    },
+    "math500::step_verifier": {
+      "accuracy": 1.0,
+      "accuracy_ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.0,
+        0.0
+      ],
+      "cost_cny_per_question": 0.031205023111111112,
+      "dataset": "math500",
+      "input_tokens_per_question": 1264.7,
+      "latency_p50_seconds": 6.977997610090824,
+      "latency_p95_seconds": 30.7640438547045,
+      "method": "step_verifier",
+      "output_tokens_per_question": 3605.011111111111,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "repetition_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      }
+    }
+  },
+  "run_id": "main-20261113-real",
+  "status": "completed"
+}

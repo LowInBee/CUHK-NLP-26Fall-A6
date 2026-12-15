@@ -11,7 +11,7 @@ from .config import load_config
 from .datasets import freeze_data
 from .logging_io import append_event, read_status, write_status
 from .plots import plot_metrics
-from .runner import plot_run, resume_run, run_new, score_run, status_summary
+from .runner import plot_run, reproduce_run, resume_run, run_new, score_run, status_summary
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -37,6 +37,10 @@ def build_parser() -> argparse.ArgumentParser:
     resume.add_argument("--resolve-unknown", choices=("skip", "retry"))
     resume.add_argument("--resolved-cost-cny")
     resume.add_argument("--accept-duplicate-charge-risk", action="store_true")
+
+    reproduce = sub.add_parser("reproduce")
+    reproduce.add_argument("--run-dir", required=True)
+    reproduce.add_argument("--output", required=True)
 
     for name in ("score", "plot", "status"):
         command = sub.add_parser(name)
@@ -104,6 +108,7 @@ def main(argv: list[str] | None = None) -> int:
             if status["status"] == "completed":
                 plot_run(run_dir)
             print(run_dir)
+            return 0 if status["status"] == "completed" else 2
         elif args.command == "resume":
             if args.resolve_unknown:
                 _resolve_unknown(args)
@@ -111,6 +116,10 @@ def main(argv: list[str] | None = None) -> int:
             if status_summary(run_dir)["status"] == "completed":
                 plot_run(run_dir)
             print(run_dir)
+            return 0 if status_summary(run_dir)["status"] == "completed" else 2
+        elif args.command == "reproduce":
+            metrics = reproduce_run(args.run_dir, args.output)
+            print(json.dumps({"output": str(Path(args.output).resolve()), "methods": metrics["methods"]}, indent=2, sort_keys=True))
         elif args.command == "score":
             print(json.dumps(score_run(args.run_dir), indent=2, sort_keys=True))
         elif args.command == "plot":

@@ -1,0 +1,62 @@
+[dataset]
+source = "hmmt_feb_2026"
+question_file = "data/frozen/hmmt2026_main_questions.jsonl"
+answer_file = "data/frozen/hmmt2026_main_answers.jsonl"
+split = "main_v2"
+question_ids = [
+  "hmmt2026-07",
+  "hmmt2026-09",
+  "hmmt2026-10",
+  "hmmt2026-16",
+  "hmmt2026-19",
+  "hmmt2026-20",
+  "hmmt2026-27",
+  "hmmt2026-29",
+  "hmmt2026-30",
+  "hmmt2026-33",
+]
+
+[run]
+repetitions = 2
+conditions = ["self_consistency_3", "outcome_verifier", "step_verifier"]
+max_concurrency = 3
+retry_transport_once = true
+output_root = "artifacts/runs"
+
+[matrix]
+solver_efforts = ["none", "low", "high"]
+verifier_strengths = ["none", "outcome", "step"]
+verifier_effort = "none"
+candidate_count = 3
+pass_k = [1, 2, 3]
+share_candidates_across_verifiers = true
+
+[api]
+mock_api = false
+model = "deepseek-flash"
+model_version = "DeepSeek-V4.1-Flash-1017 (alias deepseek-flash; response system_fingerprint logged per call)"
+pinned_model = false
+base_url = "https://api.deepseek.com"
+top_p = 1.0
+seed_supported = false
+temperature_supported = false
+timeout_seconds = 900
+
+[api.reasoning_effort]
+self_consistency_3 = "high"
+outcome_verifier = "none"
+step_verifier = "none"
+
+[budget]
+hard_limit_cny = 100
+pause_at_cny = 80
+no_new_batch_at_cny = 90
+price_snapshot = "data/frozen/price_snapshot.json"
+usd_per_cny = "0.1491"
+fx_date = "2026-12-13"
+fx_source = "PBOC USD/CNY central parity 6.7057 on 2026-12-13 (1 / 6.7057 = 0.1491 USD/CNY)"
+
+[scoring]
+answer_format = "math"
+invalid_is_wrong = true
+math_evaluator = "math-verify==0.9.0"

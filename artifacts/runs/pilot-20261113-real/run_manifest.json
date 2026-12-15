@@ -1,0 +1,137 @@
+{
+  "bootstrap_definition": {
+    "clusters": "question_id",
+    "repetitions": 10000,
+    "seed": 20261112
+  },
+  "code_version": "0.1.0",
+  "completed_trials": 30,
+  "concurrency": 3,
+  "conditions": [
+    "direct_low",
+    "direct_high",
+    "self_consistency_3",
+    "outcome_verifier",
+    "step_verifier"
+  ],
+  "config_sha256": "801e86cda73b749f21e4597269bcaa1880aef34ade5c8ed07a64ea3f7e75564f",
+  "created_at_utc": "2026-11-14T01:27:58.425730Z",
+  "dataset_files_and_sha256": {
+    "data\\frozen\\math500_level45_answers.jsonl": "2fd84453b93e3fc33217d4336aa2ae3a36f0d93f844f3ee2d5123f04d548ebaf",
+    "data\\frozen\\math500_level45_questions.jsonl": "6e93bca50c68db0dd3fb911ab59d6e15bfea67764b7cbb4a477f075a24d6bfc2",
+    "data\\frozen\\price_snapshot.json": "b6ab95c4d68354acce7870884583b83bddf3d877115fa9212df27ba246eb73d4"
+  },
+  "effective_config_without_secrets": {
+    "api": {
+      "base_url": "https://api.deepseek.com",
+      "mock_api": false,
+      "model": "deepseek-flash",
+      "reasoning_effort": {
+        "direct_high": "high",
+        "direct_low": "low",
+        "outcome_verifier": "high",
+        "self_consistency_3": "high",
+        "step_verifier": "high"
+      },
+      "timeout_seconds": 900,
+      "top_p": 1.0
+    },
+    "budget": {
+      "hard_limit_cny": 100,
+      "no_new_batch_at_cny": 90,
+      "pause_at_cny": 80,
+      "price_snapshot": "data/frozen/price_snapshot.json"
+    },
+    "dataset": {
+      "answer_file": "data/frozen/math500_level45_answers.jsonl",
+      "question_file": "data/frozen/math500_level45_questions.jsonl",
+      "question_ids": [
+        "math500-001",
+        "math500-004",
+        "math500-007",
+        "math500-019",
+        "math500-024",
+        "math500-029"
+      ],
+      "source": "math500",
+      "split": "pilot"
+    },
+    "paths": {
+      "answer_file": "D:\\shares\\NLP\\FinalProject\\data\\frozen\\math500_level45_answers.jsonl",
+      "output_root": "D:\\shares\\NLP\\FinalProject\\artifacts\\runs",
+      "price_snapshot": "D:\\shares\\NLP\\FinalProject\\data\\frozen\\price_snapshot.json",
+      "project_root": "D:\\shares\\NLP\\FinalProject",
+      "question_file": "D:\\shares\\NLP\\FinalProject\\data\\frozen\\math500_level45_questions.jsonl"
+    },
+    "run": {
+      "conditions": [
+        "direct_low",
+        "direct_high",
+        "self_consistency_3",
+        "outcome_verifier",
+        "step_verifier"
+      ],
+      "max_concurrency": 3,
+      "output_root": "artifacts/runs",
+      "repetitions": 1,
+      "retry_transport_once": true
+    },
+    "scoring": {
+      "answer_format": "math",
+      "invalid_is_wrong": true,
+      "math_evaluator": "math-verify==0.9.0"
+    }
+  },
+  "git_commit_or_null": null,
+  "math_evaluator_version": "0.9.0",
+  "model_parameters": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "reasoning_effort": {
+      "direct_high": "high",
+      "direct_low": "low",
+      "outcome_verifier": "high",
+      "self_consistency_3": "high",
+      "step_verifier": "high"
+    },
+    "timeout_seconds": 900,
+    "top_p": 1.0
+  },
+  "price_snapshot": {
+    "cached_input_cny_per_million_tokens": "0.04",
+    "captured_at_utc": "2026-11-14T01:23:55Z",
+    "currency": "CNY",
+    "output_cny_per_million_tokens": "8",
+    "snapshot_id": "deepseek-flash-peak-cny-20261114",
+    "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing verified 2026-11-14 UTC. Conservative peak CNY rates: cache-miss input 2, cache-hit input 0.04, output 8 per million tokens. Recheck before later runs.",
+    "uncached_input_cny_per_million_tokens": "2"
+  },
+  "prompt_versions_and_sha256": {
+    "outcome_verifier_v1": "a7826eee0e374b52b0f0435b7754cd98e747410907f28e046fb699db2ed2bad9",
+    "solver_candidate_v1": "82b6175cc6becc97ef3a9f0982b437d2e23a0190e58ab49944ffabeaace332c1",
+    "solver_high_v1": "4c400621523815800f24aae17529b4fcbd936bf4c054e0f48079f0176d1359ff",
+    "solver_low_v1": "c40b47d92d5dc4ca3a00c93f9ad77a226a1d937492ecafa3062e89687e193221",
+    "step_verifier_v1": "8536a50c6fae2b51014a5704d4343875a6ed4848c3a7b99e8785449a49a032af"
+  },
+  "question_ids": [
+    "math500-001",
+    "math500-004",
+    "math500-007",
+    "math500-019",
+    "math500-024",
+    "math500-029"
+  ],
+  "repetitions": 1,
+  "run_id": "pilot-20261113-real",
+  "scoring_definition": {
+    "answer_format": "math",
+    "invalid_is_wrong": true,
+    "math_evaluator": "math-verify==0.9.0"
+  },
+  "source_config_path": "D:\\shares\\NLP\\FinalProject\\configs\\pilot.toml",
+  "status": "completed",
+  "total_cost_cny": "0.452626",
+  "total_trials": 30,
+  "unknown_cost_cny": "0.000000",
+  "unknown_cost_resolved": true
+}

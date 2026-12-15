@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import random
 import re
 import uuid
 from typing import Any
@@ -24,9 +25,13 @@ class FakeClient:
                         key = (str(row["question_id"]), str(row.get("role", "solver")), str(row.get("candidate_id", "candidate-1")), int(row.get("repetition", 1)))
                         self.responses[key] = row
 
-    def complete(self, *, prompt: str, question_id: str | None = None, role: str = "solver", candidate_id: str = "candidate-1", repetition: int = 1, **_: Any) -> ClientResponse:
+    def complete(self, *, prompt: str, question_id: str | None = None, role: str = "solver", candidate_id: str = "candidate-1", repetition: int = 1, seed: int | None = None, **_: Any) -> ClientResponse:
         question_id = question_id or self._question_from_prompt(prompt)
-        row = self.responses.get((str(question_id), role, candidate_id, int(repetition))) or self._fallback_row(role)
+        if role == "solver" and getattr(self.config, "raw", {}).get("matrix"):
+            index = random.Random(seed).randint(1, 3)
+            row = self.responses.get((str(question_id), role, f"candidate-{index}", 1)) or self._fallback_row(role)
+        else:
+            row = self.responses.get((str(question_id), role, candidate_id, int(repetition))) or self._fallback_row(role, prompt, candidate_id)
         if row.get("interrupt"):
             raise KeyboardInterrupt("fixture interruption")
         if row.get("error"):
@@ -50,7 +55,17 @@ class FakeClient:
         return match.group(1) if match else "unknown"
 
     @staticmethod
-    def _fallback_row(role: str) -> dict[str, Any]:
+    def _fallback_row(role: str, prompt: str = "", candidate_id: str = "candidate-1") -> dict[str, Any]:
+        if role == "verifier" and "\nCandidate ID: " in prompt:
+            match = re.fullmatch(r"candidate-([1-9]\d*)", candidate_id)
+            index = int(match.group(1)) if match else 1
+            score = round(0.9 / index, 6)
+            details = {"score": score, "reason": f"Deterministic mock assessment of {candidate_id}."}
+            if prompt.startswith("You are a step verifier."):
+                details["steps"] = [
+                    {"index": 1, "score": score, "reason": "Deterministic mock visible-step assessment."},
+                ]
+            return {"text": json.dumps(details), "usage": {"prompt_tokens": 20, "completion_tokens": 8}}
         if role == "verifier":
             return {"text": "SELECTED_CANDIDATE: candidate-1\nCONFIDENCE: 0.5\nCRITERION: deterministic mock"}
         return {"text": "FINAL_ANSWER: 0", "usage": {"prompt_tokens": 1, "completion_tokens": 1}}

@@ -1,0 +1,964 @@
+{
+  "trials": [
+    {
+      "call_ids": [
+        "call-9a3fb3b62cd04c909689f6a2643dbdb5"
+      ],
+      "candidate_answers": {
+        "candidate-1": "[-2,7]"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 1453.9999999979045,
+      "failure_category": null,
+      "input_tokens": 100,
+      "is_correct": true,
+      "method": "direct_low",
+      "output_tokens": 162,
+      "parse_status": "valid",
+      "question_id": "math500-001",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "[-2,7]",
+      "selected_answer_raw": "\\([-2,7]\\)",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.001496",
+      "trial_id": "math500-001__direct_low__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-4ea1826d65f04a329971a84aabbf13e5"
+      ],
+      "candidate_answers": {
+        "candidate-1": "[-2,7]"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 1389.999999999418,
+      "failure_category": null,
+      "input_tokens": 95,
+      "is_correct": true,
+      "method": "direct_high",
+      "output_tokens": 149,
+      "parse_status": "valid",
+      "question_id": "math500-001",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "[-2,7]",
+      "selected_answer_raw": "\\([-2,7]\\)",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.001382",
+      "trial_id": "math500-001__direct_high__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-4b39e83a91ec497bb7caa0ab2a6299ca",
+        "call-093405936b4f41a596ba1b7ac74cd0df",
+        "call-4a174a84d7a7493889e4050e22a45f45"
+      ],
+      "candidate_answers": {
+        "candidate-1": "[-2,7]",
+        "candidate-2": "[-2,7]",
+        "candidate-3": "[-2,7]"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 1546.9999313354492,
+      "failure_category": null,
+      "input_tokens": 291,
+      "is_correct": true,
+      "method": "self_consistency_3",
+      "output_tokens": 449,
+      "parse_status": "valid",
+      "question_id": "math500-001",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "[-2,7]",
+      "selected_answer_raw": "\\([-2,7]\\)",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.004174",
+      "trial_id": "math500-001__self_consistency_3__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-4b39e83a91ec497bb7caa0ab2a6299ca",
+        "call-093405936b4f41a596ba1b7ac74cd0df",
+        "call-4a174a84d7a7493889e4050e22a45f45",
+        "call-48477e7026d04a55a9713d350089686b"
+      ],
+      "candidate_answers": {
+        "candidate-1": "[-2,7]",
+        "candidate-2": "[-2,7]",
+        "candidate-3": "[-2,7]"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 2781.9999313360313,
+      "failure_category": null,
+      "input_tokens": 458,
+      "is_correct": true,
+      "method": "outcome_verifier",
+      "output_tokens": 543,
+      "parse_status": "valid",
+      "question_id": "math500-001",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "[-2,7]",
+      "selected_answer_raw": "\\([-2,7]\\)",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.005260",
+      "trial_id": "math500-001__outcome_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-4b39e83a91ec497bb7caa0ab2a6299ca",
+        "call-093405936b4f41a596ba1b7ac74cd0df",
+        "call-4a174a84d7a7493889e4050e22a45f45",
+        "call-dd1e45c9dc814d0ca32ff8bd5543992a"
+      ],
+      "candidate_answers": {
+        "candidate-1": "[-2,7]",
+        "candidate-2": "[-2,7]",
+        "candidate-3": "[-2,7]"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 2937.999931338709,
+      "failure_category": null,
+      "input_tokens": 714,
+      "is_correct": true,
+      "method": "step_verifier",
+      "output_tokens": 615,
+      "parse_status": "valid",
+      "question_id": "math500-001",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "[-2,7]",
+      "selected_answer_raw": "\\([-2,7]\\)",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.006348",
+      "trial_id": "math500-001__step_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-8a1fde7b5e674b8393a942966c7a80d5"
+      ],
+      "candidate_answers": {
+        "candidate-1": "4"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 2453.0000000086147,
+      "failure_category": null,
+      "input_tokens": 103,
+      "is_correct": true,
+      "method": "direct_low",
+      "output_tokens": 447,
+      "parse_status": "valid",
+      "question_id": "math500-004",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "4",
+      "selected_answer_raw": "\\(4\\)",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.003782",
+      "trial_id": "math500-004__direct_low__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-4e44a3e48be144b7b49bede2c2a6fc96"
+      ],
+      "candidate_answers": {
+        "candidate-1": "4"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 6125.0,
+      "failure_category": null,
+      "input_tokens": 98,
+      "is_correct": true,
+      "method": "direct_high",
+      "output_tokens": 1164,
+      "parse_status": "valid",
+      "question_id": "math500-004",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "4",
+      "selected_answer_raw": "4",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.009508",
+      "trial_id": "math500-004__direct_high__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-84d95e6f819d40eeb977f33c488092d8",
+        "call-05d015408fc24a3fb33cc17af23584b5",
+        "call-f2f094300a4545fc97f92eb3deae1d1b"
+      ],
+      "candidate_answers": {
+        "candidate-1": "4",
+        "candidate-2": "4",
+        "candidate-3": "4"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 4125.0,
+      "failure_category": null,
+      "input_tokens": 300,
+      "is_correct": true,
+      "method": "self_consistency_3",
+      "output_tokens": 1992,
+      "parse_status": "valid",
+      "question_id": "math500-004",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "4",
+      "selected_answer_raw": "4",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.016536",
+      "trial_id": "math500-004__self_consistency_3__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-84d95e6f819d40eeb977f33c488092d8",
+        "call-05d015408fc24a3fb33cc17af23584b5",
+        "call-f2f094300a4545fc97f92eb3deae1d1b",
+        "call-441bc0c19c4f41a892863cb00a3fe725"
+      ],
+      "candidate_answers": {
+        "candidate-1": "4",
+        "candidate-2": "4",
+        "candidate-3": "4"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 6172.000000005937,
+      "failure_category": null,
+      "input_tokens": 458,
+      "is_correct": true,
+      "method": "outcome_verifier",
+      "output_tokens": 2251,
+      "parse_status": "valid",
+      "question_id": "math500-004",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "4",
+      "selected_answer_raw": "4",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.018924",
+      "trial_id": "math500-004__outcome_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-84d95e6f819d40eeb977f33c488092d8",
+        "call-05d015408fc24a3fb33cc17af23584b5",
+        "call-f2f094300a4545fc97f92eb3deae1d1b",
+        "call-1b0649f7894f4437ad81ced0d1fbf373"
+      ],
+      "candidate_answers": {
+        "candidate-1": "4",
+        "candidate-2": "4",
+        "candidate-3": "4"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 9453.000000008615,
+      "failure_category": null,
+      "input_tokens": 1062,
+      "is_correct": true,
+      "method": "step_verifier",
+      "output_tokens": 2942,
+      "parse_status": "valid",
+      "question_id": "math500-004",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "4",
+      "selected_answer_raw": "4",
+      "selected_candidate_id": "candidate-3",
+      "total_cost_cny": "0.025660",
+      "trial_id": "math500-004__step_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-4175e27623c84846a67b262dddb47dac"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 4141.00000000326,
+      "failure_category": null,
+      "input_tokens": 318,
+      "is_correct": true,
+      "method": "direct_low",
+      "output_tokens": 720,
+      "parse_status": "valid",
+      "question_id": "math500-007",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "8",
+      "selected_answer_raw": "8",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.006396",
+      "trial_id": "math500-007__direct_low__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-3ced6432ca814fe2b40e5fddf3cafa5d"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 7468.000000008033,
+      "failure_category": null,
+      "input_tokens": 313,
+      "is_correct": true,
+      "method": "direct_high",
+      "output_tokens": 1605,
+      "parse_status": "valid",
+      "question_id": "math500-007",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "8",
+      "selected_answer_raw": "\\(8\\)",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.013466",
+      "trial_id": "math500-007__direct_high__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-1b7c4e15a6a74c0cb66edbc35e06ac14",
+        "call-f534f0582c374539969edb5c3eef93a8",
+        "call-b6d66b94e9d84f008dcda87be16bca7c"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8",
+        "candidate-2": "8",
+        "candidate-3": "8"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 10687.000036239624,
+      "failure_category": null,
+      "input_tokens": 945,
+      "is_correct": true,
+      "method": "self_consistency_3",
+      "output_tokens": 5498,
+      "parse_status": "valid",
+      "question_id": "math500-007",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "8",
+      "selected_answer_raw": "8",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.045874",
+      "trial_id": "math500-007__self_consistency_3__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-1b7c4e15a6a74c0cb66edbc35e06ac14",
+        "call-f534f0582c374539969edb5c3eef93a8",
+        "call-b6d66b94e9d84f008dcda87be16bca7c",
+        "call-d12e03153d8d47eabd8dadf2eec9d43f"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8",
+        "candidate-2": "8",
+        "candidate-3": "8"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 14609.00003623101,
+      "failure_category": null,
+      "input_tokens": 1318,
+      "is_correct": true,
+      "method": "outcome_verifier",
+      "output_tokens": 6129,
+      "parse_status": "valid",
+      "question_id": "math500-007",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "8",
+      "selected_answer_raw": "8",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.051668",
+      "trial_id": "math500-007__outcome_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-1b7c4e15a6a74c0cb66edbc35e06ac14",
+        "call-f534f0582c374539969edb5c3eef93a8",
+        "call-b6d66b94e9d84f008dcda87be16bca7c",
+        "call-affd5ef87c174fa78f8abd2a861d4b83"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8",
+        "candidate-2": "8",
+        "candidate-3": "8"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 14000.00003624882,
+      "failure_category": null,
+      "input_tokens": 2293,
+      "is_correct": true,
+      "method": "step_verifier",
+      "output_tokens": 5953,
+      "parse_status": "valid",
+      "question_id": "math500-007",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "8",
+      "selected_answer_raw": "8",
+      "selected_candidate_id": "candidate-3",
+      "total_cost_cny": "0.052210",
+      "trial_id": "math500-007__step_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-2d007c605a1542a5b71e61486d304569"
+      ],
+      "candidate_answers": {
+        "candidate-1": "29"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 4875.0,
+      "failure_category": null,
+      "input_tokens": 221,
+      "is_correct": true,
+      "method": "direct_low",
+      "output_tokens": 919,
+      "parse_status": "valid",
+      "question_id": "math500-019",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "29",
+      "selected_answer_raw": "29",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.007794",
+      "trial_id": "math500-019__direct_low__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-c7fd86edfac540ad84ae12580dc2a212"
+      ],
+      "candidate_answers": {
+        "candidate-1": "29"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 6500.0,
+      "failure_category": null,
+      "input_tokens": 216,
+      "is_correct": true,
+      "method": "direct_high",
+      "output_tokens": 1311,
+      "parse_status": "valid",
+      "question_id": "math500-019",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "29",
+      "selected_answer_raw": "29",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.010920",
+      "trial_id": "math500-019__direct_high__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-79baf0f79689456f8aea617eae8b1832",
+        "call-cf7bdf1cdbe440ef9afb9b1cc39b92e4",
+        "call-7c86493898fc421ab584fd6e52985d81"
+      ],
+      "candidate_answers": {
+        "candidate-1": "29",
+        "candidate-2": "29",
+        "candidate-3": "29"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 7172.983884811401,
+      "failure_category": null,
+      "input_tokens": 654,
+      "is_correct": true,
+      "method": "self_consistency_3",
+      "output_tokens": 3537,
+      "parse_status": "valid",
+      "question_id": "math500-019",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "29",
+      "selected_answer_raw": "29",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.029604",
+      "trial_id": "math500-019__self_consistency_3__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-79baf0f79689456f8aea617eae8b1832",
+        "call-cf7bdf1cdbe440ef9afb9b1cc39b92e4",
+        "call-7c86493898fc421ab584fd6e52985d81",
+        "call-9c4a663d41d64dae803aca782bb03354"
+      ],
+      "candidate_answers": {
+        "candidate-1": "29",
+        "candidate-2": "29",
+        "candidate-3": "29"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 12047.983884811401,
+      "failure_category": null,
+      "input_tokens": 930,
+      "is_correct": true,
+      "method": "outcome_verifier",
+      "output_tokens": 4399,
+      "parse_status": "valid",
+      "question_id": "math500-019",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "29",
+      "selected_answer_raw": "29",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.037052",
+      "trial_id": "math500-019__outcome_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-79baf0f79689456f8aea617eae8b1832",
+        "call-cf7bdf1cdbe440ef9afb9b1cc39b92e4",
+        "call-7c86493898fc421ab584fd6e52985d81",
+        "call-4627f43ef80a429680151074fa9b79bf"
+      ],
+      "candidate_answers": {
+        "candidate-1": "29",
+        "candidate-2": "29",
+        "candidate-3": "29"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 9031.983884822694,
+      "failure_category": null,
+      "input_tokens": 1958,
+      "is_correct": true,
+      "method": "step_verifier",
+      "output_tokens": 3733,
+      "parse_status": "valid",
+      "question_id": "math500-019",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "29",
+      "selected_answer_raw": "29",
+      "selected_candidate_id": "candidate-3",
+      "total_cost_cny": "0.033780",
+      "trial_id": "math500-019__step_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-e1b962cd45414a27b9ffec04d699bbe1"
+      ],
+      "candidate_answers": {
+        "candidate-1": "100"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 4625.0,
+      "failure_category": null,
+      "input_tokens": 118,
+      "is_correct": true,
+      "method": "direct_low",
+      "output_tokens": 992,
+      "parse_status": "valid",
+      "question_id": "math500-024",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "100",
+      "selected_answer_raw": "100",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.008172",
+      "trial_id": "math500-024__direct_low__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-4fc96074fe094714a095c938d5f325e4"
+      ],
+      "candidate_answers": {
+        "candidate-1": "100"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 19406.999999991967,
+      "failure_category": null,
+      "input_tokens": 113,
+      "is_correct": true,
+      "method": "direct_high",
+      "output_tokens": 4193,
+      "parse_status": "valid",
+      "question_id": "math500-024",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "100",
+      "selected_answer_raw": "100",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.033770",
+      "trial_id": "math500-024__direct_high__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-2e3cd7288f5d4e83843632e0a9621973",
+        "call-8fe810ff4c014b13ac6eafbd0c1b8148",
+        "call-b8a98d2f513a4f29b233bf647eae75dc"
+      ],
+      "candidate_answers": {
+        "candidate-1": "100",
+        "candidate-2": "100",
+        "candidate-3": "100"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 27784.99698638916,
+      "failure_category": null,
+      "input_tokens": 345,
+      "is_correct": true,
+      "method": "self_consistency_3",
+      "output_tokens": 10986,
+      "parse_status": "valid",
+      "question_id": "math500-024",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "100",
+      "selected_answer_raw": "100",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.088578",
+      "trial_id": "math500-024__self_consistency_3__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-2e3cd7288f5d4e83843632e0a9621973",
+        "call-8fe810ff4c014b13ac6eafbd0c1b8148",
+        "call-b8a98d2f513a4f29b233bf647eae75dc",
+        "call-3f21dd92319540e99744a1841066f76d"
+      ],
+      "candidate_answers": {
+        "candidate-1": "100",
+        "candidate-2": "100",
+        "candidate-3": "100"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 32034.99698638916,
+      "failure_category": null,
+      "input_tokens": 518,
+      "is_correct": true,
+      "method": "outcome_verifier",
+      "output_tokens": 11802,
+      "parse_status": "valid",
+      "question_id": "math500-024",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "100",
+      "selected_answer_raw": "100",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.095452",
+      "trial_id": "math500-024__outcome_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-2e3cd7288f5d4e83843632e0a9621973",
+        "call-8fe810ff4c014b13ac6eafbd0c1b8148",
+        "call-b8a98d2f513a4f29b233bf647eae75dc",
+        "call-bec628c7dab142659a0eb4c8abab88dd"
+      ],
+      "candidate_answers": {
+        "candidate-1": "100",
+        "candidate-2": "100",
+        "candidate-3": "100"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 36315.99698639184,
+      "failure_category": null,
+      "input_tokens": 1554,
+      "is_correct": true,
+      "method": "step_verifier",
+      "output_tokens": 12765,
+      "parse_status": "valid",
+      "question_id": "math500-024",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "100",
+      "selected_answer_raw": "100",
+      "selected_candidate_id": "candidate-3",
+      "total_cost_cny": "0.105228",
+      "trial_id": "math500-024__step_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-535fc76a42414582862d6bf0684343f6"
+      ],
+      "candidate_answers": {
+        "candidate-1": "3R^2"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 9953.000000008615,
+      "failure_category": null,
+      "input_tokens": 143,
+      "is_correct": true,
+      "method": "direct_low",
+      "output_tokens": 1941,
+      "parse_status": "valid",
+      "question_id": "math500-029",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "3R^2",
+      "selected_answer_raw": "\\(3R^2\\)",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.015814",
+      "trial_id": "math500-029__direct_low__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-755c3412518343c897f25609c8d557b2"
+      ],
+      "candidate_answers": {
+        "candidate-1": "3R^2"
+      },
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 10187.000000005355,
+      "failure_category": null,
+      "input_tokens": 138,
+      "is_correct": true,
+      "method": "direct_high",
+      "output_tokens": 2044,
+      "parse_status": "valid",
+      "question_id": "math500-029",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "3R^2",
+      "selected_answer_raw": "\\(\\boxed{3R^2}\\)",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.016628",
+      "trial_id": "math500-029__direct_high__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-a05a21a728e442efa926acf85f4abed4",
+        "call-519083d3e3f441e3b860fe4fa51a51aa",
+        "call-73d18de089c64e23932b07cf0d844876"
+      ],
+      "candidate_answers": {
+        "candidate-1": "3R^2",
+        "candidate-2": "3R^2",
+        "candidate-3": "3R^2"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 13015.000104904175,
+      "failure_category": null,
+      "input_tokens": 420,
+      "is_correct": true,
+      "method": "self_consistency_3",
+      "output_tokens": 7589,
+      "parse_status": "valid",
+      "question_id": "math500-029",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "3R^2",
+      "selected_answer_raw": "3R^2",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.061552",
+      "trial_id": "math500-029__self_consistency_3__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-a05a21a728e442efa926acf85f4abed4",
+        "call-519083d3e3f441e3b860fe4fa51a51aa",
+        "call-73d18de089c64e23932b07cf0d844876",
+        "call-2329e934a8274554ab506d39906ea8d1"
+      ],
+      "candidate_answers": {
+        "candidate-1": "3R^2",
+        "candidate-2": "3R^2",
+        "candidate-3": "3R^2"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 15984.000104901497,
+      "failure_category": null,
+      "input_tokens": 630,
+      "is_correct": true,
+      "method": "outcome_verifier",
+      "output_tokens": 8094,
+      "parse_status": "valid",
+      "question_id": "math500-029",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "3R^2",
+      "selected_answer_raw": "3R^2",
+      "selected_candidate_id": "candidate-1",
+      "total_cost_cny": "0.066012",
+      "trial_id": "math500-029__outcome_verifier__r1",
+      "trial_status": "completed"
+    },
+    {
+      "call_ids": [
+        "call-a05a21a728e442efa926acf85f4abed4",
+        "call-519083d3e3f441e3b860fe4fa51a51aa",
+        "call-73d18de089c64e23932b07cf0d844876",
+        "call-220540b800cd4064bd7e557e25359c88"
+      ],
+      "candidate_answers": {
+        "candidate-1": "3R^2",
+        "candidate-2": "3R^2",
+        "candidate-3": "3R^2"
+      },
+      "candidate_ids": [
+        "candidate-1",
+        "candidate-2",
+        "candidate-3"
+      ],
+      "dataset": "math500",
+      "end_to_end_latency_ms": 19218.00010491279,
+      "failure_category": null,
+      "input_tokens": 1595,
+      "is_correct": true,
+      "method": "step_verifier",
+      "output_tokens": 8629,
+      "parse_status": "valid",
+      "question_id": "math500-029",
+      "repetition": 1,
+      "run_id": "pilot-20261113-real",
+      "selected_answer_normalized": "3R^2",
+      "selected_answer_raw": "\\(3R^2\\)",
+      "selected_candidate_id": "candidate-2",
+      "total_cost_cny": "0.072222",
+      "trial_id": "math500-029__step_verifier__r1",
+      "trial_status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "accuracy_definition": "Final selected-answer accuracy over completed and failed trials; failed counts as incorrect.",
+  "completed_count": 180,
+  "cost_unresolved": false,
+  "datasets": [
+    "hmmt_feb_2026"
+  ],
+  "failed_count": 0,
+  "fx_date": "2026-12-13",
+  "fx_source": "PBOC USD/CNY central parity 6.7057 on 2026-12-13 (1 / 6.7057 = 0.1491 USD/CNY)",
+  "matrix": {
+    "candidate_count": 3,
+    "pass_k": [
+      1,
+      2,
+      3
+    ],
+    "share_candidates_across_verifiers": true,
+    "solver_efforts": [
+      "none",
+      "low",
+      "high"
+    ],
+    "verifier_effort": "none",
+    "verifier_strengths": [
+      "none",
+      "outcome",
+      "step"
+    ]
+  },
+  "methods": {
+    "high__none": {
+      "accuracy": 0.95,
+      "accuracy_ci_95": [
+        0.85,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.09999999999999998,
+        0.050000000000000044
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 19,
+      "cost_cny_per_correct": 0.38254715789473687,
+      "cost_cny_per_question": 0.3634198,
+      "cost_usd_per_correct": 0.05703778947368421,
+      "cost_usd_per_question": 0.054185899999999995,
+      "dataset": "hmmt_feb_2026",
+      "failed_count": 0,
+      "input_tokens_per_question": 479.1,
+      "latency_p50_seconds": 89.57833099365234,
+      "latency_p95_seconds": 180.32960697412503,
+      "method": "high__none",
+      "observed_count": 20,
+      "output_tokens_per_question": 45307.7,
+      "pareto_frontier": true,
+      "parse_failure_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.9,
+        "2": 0.9333333333333333,
+        "3": 0.95
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 43462.0,
+      "repetition_accuracy": {
+        "1": 0.9,
+        "2": 1.0
+      },
+      "seed_accuracy": {
+        "null": 0.95
+      },
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "none"
+    },
+    "high__outcome": {
+      "accuracy": 0.95,
+      "accuracy_ci_95": [
+        0.85,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.09999999999999998,
+        0.050000000000000044
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 19,
+      "cost_cny_per_correct": 0.3859100526315789,
+      "cost_cny_per_question": 0.36661455,
+      "cost_usd_per_correct": 0.05753926315789473,
+      "cost_usd_per_question": 0.0546623,
+      "dataset": "hmmt_feb_2026",
+      "failed_count": 0,
+      "input_tokens_per_question": 1120.75,
+      "latency_p50_seconds": 92.4523309936485,
+      "latency_p95_seconds": 183.40350697411645,
+      "method": "high__outcome",
+      "observed_count": 20,
+      "output_tokens_per_question": 45560.75,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.9,
+        "2": 0.9333333333333333,
+        "3": 0.95
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 43462.0,
+      "repetition_accuracy": {
+        "1": 0.9,
+        "2": 1.0
+      },
+      "seed_accuracy": {
+        "null": 0.95
+      },
+      "solver_effort": "high",
+      "strategy": "outcome_verifier",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "outcome"
+    },
+    "high__step": {
+      "accuracy": 0.95,
+      "accuracy_ci_95": [
+        0.85,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.09999999999999998,
+        0.050000000000000044
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 19,
+      "cost_cny_per_correct": 0.3998346315789474,
+      "cost_cny_per_question": 0.3798429,
+      "cost_usd_per_correct": 0.059615315789473676,
+      "cost_usd_per_question": 0.05663454999999999,
+      "dataset": "hmmt_feb_2026",
+      "failed_count": 0,
+      "input_tokens_per_question": 3106.9,
+      "latency_p50_seconds": 98.23383099364582,
+      "latency_p95_seconds": 186.90295697413106,
+      "method": "high__step",
+      "observed_count": 20,
+      "output_tokens_per_question": 46750.7,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.9,
+        "2": 0.9333333333333333,
+        "3": 0.95
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 43462.0,
+      "repetition_accuracy": {
+        "1": 0.9,
+        "2": 1.0
+      },
+      "seed_accuracy": {
+        "null": 0.95
+      },
+      "solver_effort": "high",
+      "strategy": "step_verifier",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "step"
+    },
+    "low__none": {
+      "accuracy": 0.9,
+      "accuracy_ci_95": [
+        0.7,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.20000000000000007,
+        0.09999999999999998
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 18,
+      "cost_cny_per_correct": 0.3050651111111111,
+      "cost_cny_per_question": 0.2745586,
+      "cost_usd_per_correct": 0.04548527777777778,
+      "cost_usd_per_question": 0.04093675,
+      "dataset": "hmmt_feb_2026",
+      "failed_count": 0,
+      "input_tokens_per_question": 479.1,
+      "latency_p50_seconds": 67.48153400421143,
+      "latency_p95_seconds": 151.55054990053176,
+      "method": "low__none",
+      "observed_count": 20,
+      "output_tokens_per_question": 34200.05,
+      "pareto_frontier": true,
+      "parse_failure_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.9,
+        "2": 0.9,
+        "3": 0.9
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 32506.75,
+      "repetition_accuracy": {
+        "1": 0.9,
+        "2": 0.9
+      },
+      "seed_accuracy": {
+        "null": 0.9
+      },
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "none"
+    },
+    "low__outcome": {
+      "accuracy": 0.9,
+      "accuracy_ci_95": [
+        0.7,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.20000000000000007,
+        0.09999999999999998
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 18,
+      "cost_cny_per_correct": 0.30814277777777777,
+      "cost_cny_per_question": 0.2773285,
+      "cost_usd_per_correct": 0.04594422222222222,
+      "cost_usd_per_question": 0.0413498,
+      "dataset": "hmmt_feb_2026",
+      "failed_count": 0,
+      "input_tokens_per_question": 1119.55,
+      "latency_p50_seconds": 70.86403400420386,
+      "latency_p95_seconds": 154.5821999005304,
+      "method": "low__outcome",
+      "observed_count": 20,
+      "output_tokens_per_question": 34405.0,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.9,
+        "2": 0.9,
+        "3": 0.9
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 32506.75,
+      "repetition_accuracy": {
+        "1": 0.9,
+        "2": 0.9
+      },
+      "seed_accuracy": {
+        "null": 0.9
+      },
+      "solver_effort": "low",
+      "strategy": "outcome_verifier",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "outcome"
+    },
+    "low__step": {
+      "accuracy": 0.85,
+      "accuracy_ci_95": [
+        0.6,
+        1.0
+      ],
+      "accuracy_ci_95_error": [
+        0.25,
+        0.15000000000000002
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 17,
+      "cost_cny_per_correct": 0.34112447058823525,
+      "cost_cny_per_question": 0.2899558,
+      "cost_usd_per_correct": 0.050861764705882356,
+      "cost_usd_per_question": 0.0432325,
+      "dataset": "hmmt_feb_2026",
+      "failed_count": 0,
+      "input_tokens_per_question": 2954.5,
+      "latency_p50_seconds": 75.31003400421469,
+      "latency_p95_seconds": 158.87849990054676,
+      "method": "low__step",
+      "observed_count": 20,
+      "output_tokens_per_question": 35556.05,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.05,
+      "pass_at_k": {
+        "1": 0.9,
+        "2": 0.9,
+        "3": 0.9
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 32506.75,
+      "repetition_accuracy": {
+        "1": 0.9,
+        "2": 0.8
+      },
+      "seed_accuracy": {
+        "null": 0.85
+      },
+      "solver_effort": "low",
+      "strategy": "step_verifier",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "step"
+    },
+    "none__none": {
+      "accuracy": 0.15,
+      "accuracy_ci_95": [
+        0.0,
+        0.35
+      ],
+      "accuracy_ci_95_error": [
+        0.15,
+        0.19999999999999998
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 3,
+      "cost_cny_per_correct": 0.573852,
+      "cost_cny_per_question": 0.08607780000000001,
+      "cost_usd_per_correct": 0.08556200000000001,
+      "cost_usd_per_question": 0.012834300000000002,
+      "dataset": "hmmt_feb_2026",
+      "failed_count": 0,
+      "input_tokens_per_question": 401.1,
+      "latency_p50_seconds": 17.644500017166138,
+      "latency_p95_seconds": 23.983252799510957,
+      "method": "none__none",
+      "observed_count": 20,
+      "output_tokens_per_question": 10659.45,
+      "pareto_frontier": true,
+      "parse_failure_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.13333333333333336,
+        "2": 0.23333333333333334,
+        "3": 0.3
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 0.0,
+      "repetition_accuracy": {
+        "1": 0.2,
+        "2": 0.1
+      },
+      "seed_accuracy": {
+        "null": 0.15
+      },
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "none"
+    },
+    "none__outcome": {
+      "accuracy": 0.15,
+      "accuracy_ci_95": [
+        0.0,
+        0.4
+      ],
+      "accuracy_ci_95_error": [
+        0.15,
+        0.25
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 3,
+      "cost_cny_per_correct": 0.5906096666666667,
+      "cost_cny_per_question": 0.08859145,
+      "cost_usd_per_correct": 0.08805933333333334,
+      "cost_usd_per_question": 0.0132089,
+      "dataset": "hmmt_feb_2026",
+      "failed_count": 0,
+      "input_tokens_per_question": 1006.3,
+      "latency_p50_seconds": 20.754000017157523,
+      "latency_p95_seconds": 26.758049056920573,
+      "method": "none__outcome",
+      "observed_count": 20,
+      "output_tokens_per_question": 10830.2,
+      "pareto_frontier": false,
+      "parse_failure_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.13333333333333336,
+        "2": 0.23333333333333334,
+        "3": 0.3
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 0.0,
+      "repetition_accuracy": {
+        "1": 0.2,
+        "2": 0.1
+      },
+      "seed_accuracy": {
+        "null": 0.15
+      },
+      "solver_effort": "none",
+      "strategy": "outcome_verifier",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "outcome"
+    },
+    "none__step": {
+      "accuracy": 0.2,
+      "accuracy_ci_95": [
+        0.0,
+        0.5
+      ],
+      "accuracy_ci_95_error": [
+        0.2,
+        0.3
+      ],
+      "candidate_count": 3,
+      "completed_count": 20,
+      "correct_count": 4,
+      "cost_cny_per_correct": 0.601265,
+      "cost_cny_per_question": 0.12025300000000001,
+      "cost_usd_per_correct": 0.08964925,
+      "cost_usd_per_question": 0.01792985,
+      "dataset": "hmmt_feb_2026",
+      "failed_count": 0,
+      "input_tokens_per_question": 11845.6,
+      "latency_p50_seconds": 25.276505179412197,
+      "latency_p95_seconds": 34.65769085226348,
+      "method": "none__step",
+      "observed_count": 20,
+      "output_tokens_per_question": 12114.15,
+      "pareto_frontier": true,
+      "parse_failure_rate": 0.0,
+      "pass_at_k": {
+        "1": 0.13333333333333336,
+        "2": 0.23333333333333334,
+        "3": 0.3
+      },
+      "pass_at_k_sample_counts": {
+        "1": 20,
+        "2": 20,
+        "3": 20
+      },
+      "reasoning_tokens_per_question": 0.0,
+      "repetition_accuracy": {
+        "1": 0.2,
+        "2": 0.2
+      },
+      "seed_accuracy": {
+        "null": 0.2
+      },
+      "solver_effort": "none",
+      "strategy": "step_verifier",
+      "total_count": 20,
+      "unobserved_count": 0,
+      "verifier_strength": "step"
+    }
+  },
+  "mock_api": false,
+  "observed_count": 180,
+  "pareto_frontier_valid": true,
+  "pass_at_k_definition": "Oracle candidate coverage: mean per-question/per-repetition 1-C(n-c,k)/C(n,k), not selected-answer accuracy.",
+  "prior_spend_cny": "39.747676",
+  "project_total_cost_cny": "55.718289",
+  "protocol_version": 2,
+  "run_completed": true,
+  "run_id": "main-hmmt2026-v2-20261214",
+  "status": "completed",
+  "total_cost_cny": "15.970613",
+  "unknown_cost_cny": "0.000000",
+  "unobserved_count": 0,
+  "usd_per_cny": 0.1491
+}

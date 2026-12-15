@@ -26,6 +26,29 @@ def _usage_dict(usage: Any) -> dict[str, Any]:
     return {key: getattr(usage, key) for key in dir(usage) if not key.startswith("_") and isinstance(getattr(usage, key), (int, float, str, dict))}
 
 
+def request_parameters(config: Config, reasoning_effort: str, seed: int | None = None) -> dict[str, Any]:
+    parameters: dict[str, Any] = {
+        "model": config.api["model"],
+        "top_p": config.api.get("top_p", 1.0),
+        "n": 1,
+    }
+    if reasoning_effort == "none":
+        parameters["extra_body"] = {"thinking": {"type": "disabled"}}
+    else:
+        parameters["reasoning_effort"] = reasoning_effort
+        if config.api.get("thinking_enabled", True):
+            parameters["extra_body"] = {"thinking": {"type": "enabled"}}
+    if "temperature" in config.api:
+        if not config.api.get("temperature_supported", False):
+            raise ValueError("Temperature requires an explicitly verified API capability")
+        parameters["temperature"] = config.api["temperature"]
+    if seed is not None:
+        if not config.api.get("seed_supported", False):
+            raise ValueError("Seeded sampling requires an explicitly verified API capability")
+        parameters["seed"] = seed
+    return parameters
+
+
 class DeepSeekClient:
     transport = "deepseek_http"
 
@@ -36,23 +59,26 @@ class DeepSeekClient:
         except ImportError as exc:
             raise RuntimeError("Install the openai package for real API mode") from exc
         self.config = config
-        self._client = OpenAI(api_key=api_key, base_url=config.api["base_url"], timeout=float(config.api["timeout_seconds"]))
+        self._client = OpenAI(
+            api_key=api_key,
+            base_url=config.api["base_url"],
+            timeout=float(config.api["timeout_seconds"]),
+            max_retries=0,
+        )
 
-    def complete(self, *, prompt: str, reasoning_effort: str, **_: Any) -> ClientResponse:
+    def complete(self, *, prompt: str, reasoning_effort: str, seed: int | None = None, **_: Any) -> ClientResponse:
+        parameters = request_parameters(self.config, reasoning_effort, seed)
         try:
             response = self._client.chat.completions.create(
-                model=self.config.api["model"],
                 messages=[{"role": "user", "content": prompt}],
-                reasoning_effort=reasoning_effort,
-                top_p=1.0,
+                **parameters,
             )
         except Exception as exc:
             status = getattr(exc, "status_code", None)
             message = re.sub(r"sk-[A-Za-z0-9_-]+", "[redacted]", str(exc))
             # A sent request has an unknown billing state unless the server explicitly rejected it.
             known_rejection = status in {400, 401, 403, 404, 413, 422}
-            retryable = known_rejection
-            raise ClientError(message, unknown_outcome=not known_rejection, retryable=retryable, http_status=status) from exc
+            raise ClientError(message, unknown_outcome=not known_rejection, retryable=False, http_status=status) from None
         choice = response.choices[0]
         message = choice.message
         usage = _usage_dict(getattr(response, "usage", None))

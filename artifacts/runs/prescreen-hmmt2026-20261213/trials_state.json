@@ -1,0 +1,1444 @@
+{
+  "trials": [
+    {
+      "call_ids": [
+        "call-f94288425bb0412ab130b1c81e4c87a7"
+      ],
+      "candidate_answers": {
+        "candidate-1": "1230"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 21687.000000005355,
+      "failure_category": null,
+      "input_tokens": 75,
+      "is_correct": true,
+      "method": "none__none",
+      "output_tokens": 4116,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-05",
+      "reasoning_tokens": 0,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "1230",
+      "selected_answer_raw": "1230",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.033078",
+      "total_cost_usd": "0.004932",
+      "trial_id": "hmmt2026-05__none__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-8ac43832c55741ce9d7581c9bc4dbfa6"
+      ],
+      "candidate_answers": {
+        "candidate-1": "1230"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 29687.000000005355,
+      "failure_category": null,
+      "input_tokens": 101,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 6096,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-05",
+      "reasoning_tokens": 5470,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "1230",
+      "selected_answer_raw": "1230",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.048970",
+      "total_cost_usd": "0.007301",
+      "trial_id": "hmmt2026-05__low__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-64894af055c34c7aaa555bf692adf4db"
+      ],
+      "candidate_answers": {
+        "candidate-1": "1230"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 46937.999999994645,
+      "failure_category": null,
+      "input_tokens": 101,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 10295,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-05",
+      "reasoning_tokens": 9746,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "1230",
+      "selected_answer_raw": "1230",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.082562",
+      "total_cost_usd": "0.012310",
+      "trial_id": "hmmt2026-05__high__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-9630b87b0f444efbbbbc7ef43698ca23"
+      ],
+      "candidate_answers": {
+        "candidate-1": "450"
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 11781.00000001723,
+      "failure_category": null,
+      "input_tokens": 75,
+      "is_correct": false,
+      "method": "none__none",
+      "output_tokens": 2722,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-05",
+      "reasoning_tokens": 0,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "450",
+      "selected_answer_raw": "450**",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.021926",
+      "total_cost_usd": "0.003269",
+      "trial_id": "hmmt2026-05__none__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-dd9b538419c843229d87b938c0963bd1"
+      ],
+      "candidate_answers": {
+        "candidate-1": "1230"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 20921.999999991385,
+      "failure_category": null,
+      "input_tokens": 101,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 4519,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-05",
+      "reasoning_tokens": 4014,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "1230",
+      "selected_answer_raw": "1230",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.036354",
+      "total_cost_usd": "0.005420",
+      "trial_id": "hmmt2026-05__low__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-937a01a5fa7a403b88eb16e25f029b6f"
+      ],
+      "candidate_answers": {
+        "candidate-1": "202950"
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 25437.999999994645,
+      "failure_category": null,
+      "input_tokens": 101,
+      "is_correct": false,
+      "method": "high__none",
+      "output_tokens": 5466,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-05",
+      "reasoning_tokens": 4990,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "202950",
+      "selected_answer_raw": "202950",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.043930",
+      "total_cost_usd": "0.006550",
+      "trial_id": "hmmt2026-05__high__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-b1df93dfa6d945bdb2e7153ba4964517"
+      ],
+      "candidate_answers": {
+        "candidate-1": "0"
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 16562.000000005355,
+      "failure_category": null,
+      "input_tokens": 152,
+      "is_correct": false,
+      "method": "none__none",
+      "output_tokens": 4150,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-08",
+      "reasoning_tokens": 0,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "0",
+      "selected_answer_raw": "0",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.033504",
+      "total_cost_usd": "0.004995",
+      "trial_id": "hmmt2026-08__none__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-8493289c2b6343dc97863311584037a2"
+      ],
+      "candidate_answers": {
+        "candidate-1": "279"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 46202.99999997951,
+      "failure_category": null,
+      "input_tokens": 178,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 12234,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-08",
+      "reasoning_tokens": 11859,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "279",
+      "selected_answer_raw": "279",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.098228",
+      "total_cost_usd": "0.014646",
+      "trial_id": "hmmt2026-08__low__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-faed46e278f74191b6083bd36aa18a27"
+      ],
+      "candidate_answers": {
+        "candidate-1": "279"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 111421.0000000021,
+      "failure_category": null,
+      "input_tokens": 178,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 16202,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-08",
+      "reasoning_tokens": 15811,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "279",
+      "selected_answer_raw": "279",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.129972",
+      "total_cost_usd": "0.019379",
+      "trial_id": "hmmt2026-08__high__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-274d0a03682b42bf8f94ca7aae77640f"
+      ],
+      "candidate_answers": {
+        "candidate-1": "9"
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 13437.999999994645,
+      "failure_category": null,
+      "input_tokens": 152,
+      "is_correct": false,
+      "method": "none__none",
+      "output_tokens": 3318,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-08",
+      "reasoning_tokens": 0,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "9",
+      "selected_answer_raw": "9",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.026848",
+      "total_cost_usd": "0.004003",
+      "trial_id": "hmmt2026-08__none__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-bbd825c966e544cea08143dab6fdfd88"
+      ],
+      "candidate_answers": {
+        "candidate-1": "279"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 41297.00000002049,
+      "failure_category": null,
+      "input_tokens": 178,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 10950,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-08",
+      "reasoning_tokens": 10558,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "279",
+      "selected_answer_raw": "279",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.087956",
+      "total_cost_usd": "0.013114",
+      "trial_id": "hmmt2026-08__low__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-4c7519b97d3046618c64d4129fea82a2"
+      ],
+      "candidate_answers": {
+        "candidate-1": "279"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 53530.999999988126,
+      "failure_category": null,
+      "input_tokens": 178,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 13564,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-08",
+      "reasoning_tokens": 13237,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "279",
+      "selected_answer_raw": "279",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.108868",
+      "total_cost_usd": "0.016232",
+      "trial_id": "hmmt2026-08__high__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-8dbadff1c612451ca61377294b2d2043"
+      ],
+      "candidate_answers": {
+        "candidate-1": "252"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 16717.99999999348,
+      "failure_category": null,
+      "input_tokens": 123,
+      "is_correct": true,
+      "method": "none__none",
+      "output_tokens": 3451,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-15",
+      "reasoning_tokens": 0,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "252",
+      "selected_answer_raw": "252",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.027854",
+      "total_cost_usd": "0.004153",
+      "trial_id": "hmmt2026-15__none__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-8842fecf1c7044e7b483620cc2d488cd"
+      ],
+      "candidate_answers": {
+        "candidate-1": "252"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 12578.000000008615,
+      "failure_category": null,
+      "input_tokens": 149,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 2844,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-15",
+      "reasoning_tokens": 2417,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "252",
+      "selected_answer_raw": "252",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.023050",
+      "total_cost_usd": "0.003437",
+      "trial_id": "hmmt2026-15__low__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-9daca82388974cf588a320fb815d6b79"
+      ],
+      "candidate_answers": {
+        "candidate-1": "252"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 43030.999999988126,
+      "failure_category": null,
+      "input_tokens": 149,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 5578,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-15",
+      "reasoning_tokens": 5266,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "252",
+      "selected_answer_raw": "252",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.044922",
+      "total_cost_usd": "0.006698",
+      "trial_id": "hmmt2026-15__high__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-c327cbd5353543ba823d4689ede4d4af"
+      ],
+      "candidate_answers": {
+        "candidate-1": "32"
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 47859.99999998603,
+      "failure_category": null,
+      "input_tokens": 123,
+      "is_correct": false,
+      "method": "none__none",
+      "output_tokens": 4293,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-15",
+      "reasoning_tokens": 0,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "32",
+      "selected_answer_raw": "32",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.034590",
+      "total_cost_usd": "0.005157",
+      "trial_id": "hmmt2026-15__none__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-a75967b81b98416ebcd4583396453438"
+      ],
+      "candidate_answers": {
+        "candidate-1": "252"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 29578.000000008615,
+      "failure_category": null,
+      "input_tokens": 149,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 3089,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-15",
+      "reasoning_tokens": 2842,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "252",
+      "selected_answer_raw": "252",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.025010",
+      "total_cost_usd": "0.003729",
+      "trial_id": "hmmt2026-15__low__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-c4d1852a50d947208908e6dc5912f162"
+      ],
+      "candidate_answers": {
+        "candidate-1": "252"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 17483.99999999674,
+      "failure_category": null,
+      "input_tokens": 149,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 3917,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-15",
+      "reasoning_tokens": 3598,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "252",
+      "selected_answer_raw": "252",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.031634",
+      "total_cost_usd": "0.004717",
+      "trial_id": "hmmt2026-15__high__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-48f3adb53baa40e287e2fb2a98f36d06"
+      ],
+      "candidate_answers": {
+        "candidate-1": "3010"
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 14094.000000011874,
+      "failure_category": null,
+      "input_tokens": 103,
+      "is_correct": false,
+      "method": "none__none",
+      "output_tokens": 2496,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-18",
+      "reasoning_tokens": 0,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "3010",
+      "selected_answer_raw": "3010",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.020174",
+      "total_cost_usd": "0.003008",
+      "trial_id": "hmmt2026-18__none__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-8c5854d1dfc044a1beb69d0ebb7a89f1"
+      ],
+      "candidate_answers": {
+        "candidate-1": "6992"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 125092.99999999348,
+      "failure_category": null,
+      "input_tokens": 129,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 14103,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-18",
+      "reasoning_tokens": 13590,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "6992",
+      "selected_answer_raw": "6992",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.113082",
+      "total_cost_usd": "0.016861",
+      "trial_id": "hmmt2026-18__low__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-23872e7da5d24ac99c8303c56d6981fb"
+      ],
+      "candidate_answers": {
+        "candidate-1": "6992"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 144485.00000001513,
+      "failure_category": null,
+      "input_tokens": 129,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 16676,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-18",
+      "reasoning_tokens": 16207,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "6992",
+      "selected_answer_raw": "6992",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.133666",
+      "total_cost_usd": "0.019930",
+      "trial_id": "hmmt2026-18__high__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-e2f6036dc7694120a400ffba131644af"
+      ],
+      "candidate_answers": {
+        "candidate-1": null
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 15592.99999999348,
+      "failure_category": "no_valid_candidates",
+      "input_tokens": 103,
+      "is_correct": false,
+      "method": "none__none",
+      "output_tokens": 2700,
+      "parse_status": "invalid",
+      "question_id": "hmmt2026-18",
+      "reasoning_tokens": 0,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": null,
+      "selected_answer_raw": "",
+      "selected_candidate_id": null,
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.021806",
+      "total_cost_usd": "0.003251",
+      "trial_id": "hmmt2026-18__none__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-e715bfa2ae8940c59519a266d9b269d4"
+      ],
+      "candidate_answers": {
+        "candidate-1": "6992"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 73016.00000000326,
+      "failure_category": null,
+      "input_tokens": 129,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 14033,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-18",
+      "reasoning_tokens": 13442,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "6992",
+      "selected_answer_raw": "6992",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.112522",
+      "total_cost_usd": "0.016777",
+      "trial_id": "hmmt2026-18__low__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-35ed478a90ca4caa88d6e3f6ea0d13a6"
+      ],
+      "candidate_answers": {
+        "candidate-1": "6992"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 323859.99999998603,
+      "failure_category": null,
+      "input_tokens": 129,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 64085,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-18",
+      "reasoning_tokens": 63521,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "6992",
+      "selected_answer_raw": "6992",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.512938",
+      "total_cost_usd": "0.076479",
+      "trial_id": "hmmt2026-18__high__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-9342616c117944cabce9eac793559a68"
+      ],
+      "candidate_answers": {
+        "candidate-1": "4\\sqrt{29}"
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 26280.999999988126,
+      "failure_category": null,
+      "input_tokens": 135,
+      "is_correct": false,
+      "method": "none__none",
+      "output_tokens": 5349,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-25",
+      "reasoning_tokens": 0,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "4\\sqrt{29}",
+      "selected_answer_raw": "\\(4\\sqrt{29}\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.043062",
+      "total_cost_usd": "0.006421",
+      "trial_id": "hmmt2026-25__none__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-ebe5d6d18ed54ef6a9f1e5cf941b90bf"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8\\sqrt{6}"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 56655.999999988126,
+      "failure_category": null,
+      "input_tokens": 161,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 10689,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-25",
+      "reasoning_tokens": 10294,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "8\\sqrt{6}",
+      "selected_answer_raw": "\\(8\\sqrt{6}\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.085834",
+      "total_cost_usd": "0.012798",
+      "trial_id": "hmmt2026-25__low__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-fb3c9efcc7554cc8af39f8cd334d79c9"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8\\sqrt6"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 46266.00000000326,
+      "failure_category": null,
+      "input_tokens": 161,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 8712,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-25",
+      "reasoning_tokens": 8209,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "8\\sqrt6",
+      "selected_answer_raw": "\\(8\\sqrt6\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.070018",
+      "total_cost_usd": "0.010440",
+      "trial_id": "hmmt2026-25__high__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-c41892e6d1a94ee3bd13dc0624030edb"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8\\sqrt{6}"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 13719.000000011874,
+      "failure_category": null,
+      "input_tokens": 135,
+      "is_correct": true,
+      "method": "none__none",
+      "output_tokens": 2910,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-25",
+      "reasoning_tokens": 0,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "8\\sqrt{6}",
+      "selected_answer_raw": "\\(8\\sqrt{6}\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.023550",
+      "total_cost_usd": "0.003511",
+      "trial_id": "hmmt2026-25__none__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-bc3fc18a32c9470496612c414b5c2f80"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8\\sqrt6"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 22578.999999997905,
+      "failure_category": null,
+      "input_tokens": 161,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 4217,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-25",
+      "reasoning_tokens": 3732,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "8\\sqrt6",
+      "selected_answer_raw": "\\(8\\sqrt6\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.034058",
+      "total_cost_usd": "0.005078",
+      "trial_id": "hmmt2026-25__low__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-df0c374744f2454cb16154784735a462"
+      ],
+      "candidate_answers": {
+        "candidate-1": "8\\sqrt{6}"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 55765.00000001397,
+      "failure_category": null,
+      "input_tokens": 161,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 11015,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-25",
+      "reasoning_tokens": 10484,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "8\\sqrt{6}",
+      "selected_answer_raw": "\\(8\\sqrt{6}\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.088442",
+      "total_cost_usd": "0.013187",
+      "trial_id": "hmmt2026-25__high__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-d48aee711969409391a006957f592895"
+      ],
+      "candidate_answers": {
+        "candidate-1": "6"
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 17046.999999991385,
+      "failure_category": null,
+      "input_tokens": 153,
+      "is_correct": false,
+      "method": "none__none",
+      "output_tokens": 3487,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-28",
+      "reasoning_tokens": 0,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "6",
+      "selected_answer_raw": "6",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.028202",
+      "total_cost_usd": "0.004205",
+      "trial_id": "hmmt2026-28__none__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-787d06c8c73f4e638020edb572e69e8f"
+      ],
+      "candidate_answers": {
+        "candidate-1": "\\sqrt{69}"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 52891.00000000326,
+      "failure_category": null,
+      "input_tokens": 179,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 10882,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-28",
+      "reasoning_tokens": 10311,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "\\sqrt{69}",
+      "selected_answer_raw": "\\(\\sqrt{69}\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.087414",
+      "total_cost_usd": "0.013033",
+      "trial_id": "hmmt2026-28__low__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-e0fe4a48c6ff4367b641c4961552c70f"
+      ],
+      "candidate_answers": {
+        "candidate-1": "\\sqrt{69}"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 45750.0,
+      "failure_category": null,
+      "input_tokens": 179,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 11045,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-28",
+      "reasoning_tokens": 10389,
+      "repetition": 1,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "\\sqrt{69}",
+      "selected_answer_raw": "\u221a69",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.088718",
+      "total_cost_usd": "0.013228",
+      "trial_id": "hmmt2026-28__high__none__r1",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-e869ae6110a44b98ac2ba9945fc26635"
+      ],
+      "candidate_answers": {
+        "candidate-1": "\\frac{9\\sqrt{10}}{4}"
+      },
+      "candidate_correct": {
+        "candidate-1": false
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 37891.00000000326,
+      "failure_category": null,
+      "input_tokens": 153,
+      "is_correct": false,
+      "method": "none__none",
+      "output_tokens": 4547,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-28",
+      "reasoning_tokens": 0,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "\\frac{9\\sqrt{10}}{4}",
+      "selected_answer_raw": "\\(\\frac{9\\sqrt{10}}{4}\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "none",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.036682",
+      "total_cost_usd": "0.005469",
+      "trial_id": "hmmt2026-28__none__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-1cc2e63a3f414155934b821ac38805d8"
+      ],
+      "candidate_answers": {
+        "candidate-1": "\\sqrt{69}"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 109000.0,
+      "failure_category": null,
+      "input_tokens": 179,
+      "is_correct": true,
+      "method": "low__none",
+      "output_tokens": 13136,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-28",
+      "reasoning_tokens": 12616,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "\\sqrt{69}",
+      "selected_answer_raw": "\\(\\sqrt{69}\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "low",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.105446",
+      "total_cost_usd": "0.015722",
+      "trial_id": "hmmt2026-28__low__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    },
+    {
+      "call_ids": [
+        "call-c11422ef3c344bc0816b4a7640b38735"
+      ],
+      "candidate_answers": {
+        "candidate-1": "\\sqrt{69}"
+      },
+      "candidate_correct": {
+        "candidate-1": true
+      },
+      "candidate_count": 1,
+      "candidate_ids": [
+        "candidate-1"
+      ],
+      "candidate_scores": {},
+      "dataset": "hmmt_feb_2026_prescreen",
+      "end_to_end_latency_ms": 58592.99999999348,
+      "failure_category": null,
+      "input_tokens": 179,
+      "is_correct": true,
+      "method": "high__none",
+      "output_tokens": 12827,
+      "parse_status": "valid",
+      "question_id": "hmmt2026-28",
+      "reasoning_tokens": 12180,
+      "repetition": 2,
+      "run_id": "prescreen-hmmt2026-20261213",
+      "seed": null,
+      "selected_answer_normalized": "\\sqrt{69}",
+      "selected_answer_raw": "\\(\\sqrt{69}\\)",
+      "selected_candidate_id": "candidate-1",
+      "solver_effort": "high",
+      "strategy": "self_consistency_3",
+      "total_cost_cny": "0.102974",
+      "total_cost_usd": "0.015353",
+      "trial_id": "hmmt2026-28__high__none__r2",
+      "trial_status": "completed",
+      "verifier_details": {},
+      "verifier_strength": "none"
+    }
+  ]
+}

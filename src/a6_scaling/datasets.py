@@ -70,7 +70,8 @@ def load_questions(config: Config) -> list[Question]:
 
 
 def freeze_data(config: Config, input_questions: str | Path, input_answers: str | Path, force: bool = False) -> Path:
-    destinations = [config.question_file, config.answer_file, config.root / "data" / "frozen" / "dataset_manifest.json"]
+    manifest_path = config.root / config.dataset["manifest_file"] if config.dataset.get("manifest_file") else config.question_file.with_name(config.question_file.stem + "_manifest.json")
+    destinations = [config.question_file, config.answer_file, manifest_path]
     sources = [Path(input_questions).resolve(), Path(input_answers).resolve()]
     for source in sources:
         if not source.exists():

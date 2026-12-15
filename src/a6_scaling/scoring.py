@@ -48,7 +48,9 @@ def score_answer(question: Question, parsed: ParsedAnswer) -> bool:
             return False
     if math_evaluator_version() != "0.9.0":
         raise RuntimeError(f"{MATH_EVALUATOR} is required for MATH answer scoring")
-    return _math_equivalent(str(question.gold_answer), parsed.raw_answer)
+    return _math_equivalent(str(question.gold_answer), parsed.raw_answer) or _math_equivalent(
+        str(question.gold_answer), parsed.normalized_answer
+    )
 
 
 def parse_and_score(question: Question, text: str, finish_reason: str | None = None) -> ParsedAnswer:

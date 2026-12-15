@@ -116,6 +116,16 @@ TRIAL_FIELDS = [
     "output_tokens",
     "total_cost_cny",
     "failure_category",
+    "strategy",
+    "solver_effort",
+    "verifier_strength",
+    "seed",
+    "candidate_count",
+    "candidate_correct",
+    "candidate_scores",
+    "verifier_details",
+    "reasoning_tokens",
+    "total_cost_usd",
 ]
 
 
@@ -126,6 +136,8 @@ def write_trials_csv(run_dir: Path, trials: Iterable[TrialResult | dict[str, Any
         writer.writeheader()
         for trial in trials:
             row = trial.to_dict() if isinstance(trial, TrialResult) else dict(trial)
-            for field in ("candidate_ids", "candidate_answers", "call_ids"):
+            for field in ("candidate_ids", "call_ids"):
                 row[field] = json.dumps(row.get(field, []), ensure_ascii=True, sort_keys=True)
+            for field in ("candidate_answers", "candidate_correct", "candidate_scores", "verifier_details"):
+                row[field] = json.dumps(row.get(field, {}), ensure_ascii=True, sort_keys=True)
             writer.writerow({field: row.get(field, "") for field in TRIAL_FIELDS})

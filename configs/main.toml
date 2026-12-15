@@ -17,7 +17,7 @@ mock_api = false
 model = "deepseek-flash"
 base_url = "https://api.deepseek.com"
 top_p = 1.0
-timeout_seconds = 180
+timeout_seconds = 900
 
 [api.reasoning_effort]
 direct_low = "low"

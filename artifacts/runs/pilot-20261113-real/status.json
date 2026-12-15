@@ -1,0 +1,13 @@
+{
+  "active_calls": [],
+  "completed_trials": 30,
+  "last_completed_trial_id": "math500-029__step_verifier__r1",
+  "last_error": null,
+  "run_id": "pilot-20261113-real",
+  "status": "completed",
+  "total_cost_cny": "0.452626",
+  "total_trials": 30,
+  "unknown_cost_cny": "0.000000",
+  "unknown_cost_resolved": true,
+  "updated_at_utc": "2026-11-14T01:31:08.746253Z"
+}

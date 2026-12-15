@@ -1,0 +1,193 @@
+{
+  "bootstrap_definition": {
+    "clusters": "question_id",
+    "repetitions": 10000,
+    "seed": 20261112
+  },
+  "code_version": "0.1.0",
+  "completed_trials": 600,
+  "concurrency": 3,
+  "conditions": [
+    "direct_low",
+    "direct_high",
+    "self_consistency_3",
+    "outcome_verifier",
+    "step_verifier"
+  ],
+  "config_sha256": "f262ad385660a356037be0daa31d6c74c7683d7ec5d69b6486c94f38b9de1671",
+  "created_at_utc": "2026-11-14T01:33:15.485506Z",
+  "dataset_files_and_sha256": {
+    "data\\frozen\\combined_answers.jsonl": "4c2dc87fe72a33ddcdc4c0b3e6c3f7e27bd1b340ca3cb6b5446181ef239efc36",
+    "data\\frozen\\combined_questions.jsonl": "a5e492b9dee7bed71896ea72e655c4e0aa55f7a4a04e09991867fa8f66863aed",
+    "data\\frozen\\price_snapshot.json": "b6ab95c4d68354acce7870884583b83bddf3d877115fa9212df27ba246eb73d4"
+  },
+  "effective_config_without_secrets": {
+    "api": {
+      "base_url": "https://api.deepseek.com",
+      "mock_api": false,
+      "model": "deepseek-flash",
+      "reasoning_effort": {
+        "direct_high": "high",
+        "direct_low": "low",
+        "outcome_verifier": "high",
+        "self_consistency_3": "high",
+        "step_verifier": "high"
+      },
+      "timeout_seconds": 900,
+      "top_p": 1.0
+    },
+    "budget": {
+      "hard_limit_cny": 100,
+      "no_new_batch_at_cny": 90,
+      "pause_at_cny": 80,
+      "price_snapshot": "data/frozen/price_snapshot.json"
+    },
+    "dataset": {
+      "answer_file": "data/frozen/combined_answers.jsonl",
+      "question_file": "data/frozen/combined_questions.jsonl",
+      "question_ids": [],
+      "source": "math500_plus_aimo_reference",
+      "split": "main"
+    },
+    "paths": {
+      "answer_file": "D:\\shares\\NLP\\FinalProject\\data\\frozen\\combined_answers.jsonl",
+      "output_root": "D:\\shares\\NLP\\FinalProject\\artifacts\\runs",
+      "price_snapshot": "D:\\shares\\NLP\\FinalProject\\data\\frozen\\price_snapshot.json",
+      "project_root": "D:\\shares\\NLP\\FinalProject",
+      "question_file": "D:\\shares\\NLP\\FinalProject\\data\\frozen\\combined_questions.jsonl"
+    },
+    "run": {
+      "conditions": [
+        "direct_low",
+        "direct_high",
+        "self_consistency_3",
+        "outcome_verifier",
+        "step_verifier"
+      ],
+      "max_concurrency": 3,
+      "output_root": "artifacts/runs",
+      "repetitions": 3,
+      "retry_transport_once": true
+    },
+    "scoring": {
+      "answer_format": "mixed",
+      "invalid_is_wrong": true,
+      "math_evaluator": "math-verify==0.9.0"
+    }
+  },
+  "git_commit_or_null": "5fbf15d0bec48bbfb211b5e61c1b310d41167e62",
+  "math_evaluator_version": "0.9.0",
+  "model_parameters": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "reasoning_effort": {
+      "direct_high": "high",
+      "direct_low": "low",
+      "outcome_verifier": "high",
+      "self_consistency_3": "high",
+      "step_verifier": "high"
+    },
+    "sdk_max_retries": 0,
+    "thinking": {
+      "type": "enabled"
+    },
+    "timeout_seconds": 900,
+    "top_p": 1.0
+  },
+  "price_snapshot": {
+    "cached_input_cny_per_million_tokens": "0.04",
+    "captured_at_utc": "2026-11-14T01:23:55Z",
+    "currency": "CNY",
+    "output_cny_per_million_tokens": "8",
+    "snapshot_id": "deepseek-flash-peak-cny-20261114",
+    "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing verified 2026-11-14 UTC. Conservative peak CNY rates: cache-miss input 2, cache-hit input 0.04, output 8 per million tokens. Recheck before later runs.",
+    "uncached_input_cny_per_million_tokens": "2"
+  },
+  "prompt_templates": {
+    "outcome_verifier_v1": "You are an outcome verifier. Given a problem and candidate final answers, choose the candidate most likely to be correct without using a reference answer. Return exactly SELECTED_CANDIDATE: <candidate_id>\nCONFIDENCE: <0-1>\nCRITERION: <brief reason>.\n\nProblem:\n{statement}\n\nCandidates:\n{candidates}",
+    "solver_candidate_v1": "Independently solve the following competition mathematics problem. Show your visible reasoning and finish with exactly one line formatted as FINAL_ANSWER: <answer>.\n\nProblem:\n{statement}",
+    "solver_high_v1": "Solve the following competition mathematics problem rigorously. Show your visible reasoning and finish with exactly one line formatted as FINAL_ANSWER: <answer>.\n\nProblem:\n{statement}",
+    "solver_low_v1": "Solve the following competition mathematics problem carefully. Use low reasoning effort. Show concise visible steps and finish with exactly one line formatted as FINAL_ANSWER: <answer>.\n\nProblem:\n{statement}",
+    "step_verifier_v1": "You are a step verifier. Check each candidate's visible steps for logical validity and choose the strongest candidate without using a reference answer. Return exactly SELECTED_CANDIDATE: <candidate_id>\nCONFIDENCE: <0-1>\nCRITERION: <brief reason>.\n\nProblem:\n{statement}\n\nCandidates:\n{candidates}"
+  },
+  "prompt_versions_and_sha256": {
+    "outcome_verifier_v1": "a7826eee0e374b52b0f0435b7754cd98e747410907f28e046fb699db2ed2bad9",
+    "solver_candidate_v1": "82b6175cc6becc97ef3a9f0982b437d2e23a0190e58ab49944ffabeaace332c1",
+    "solver_high_v1": "4c400621523815800f24aae17529b4fcbd936bf4c054e0f48079f0176d1359ff",
+    "solver_low_v1": "c40b47d92d5dc4ca3a00c93f9ad77a226a1d937492ecafa3062e89687e193221",
+    "step_verifier_v1": "8536a50c6fae2b51014a5704d4343875a6ed4848c3a7b99e8785449a49a032af"
+  },
+  "question_ids": [
+    "math500-001",
+    "math500-002",
+    "math500-003",
+    "math500-004",
+    "math500-005",
+    "math500-006",
+    "math500-007",
+    "math500-008",
+    "math500-009",
+    "math500-010",
+    "math500-011",
+    "math500-012",
+    "math500-013",
+    "math500-014",
+    "math500-015",
+    "math500-016",
+    "math500-017",
+    "math500-018",
+    "math500-019",
+    "math500-020",
+    "math500-021",
+    "math500-022",
+    "math500-023",
+    "math500-024",
+    "math500-025",
+    "math500-026",
+    "math500-027",
+    "math500-028",
+    "math500-029",
+    "math500-030",
+    "aimo3-ref-0e644e",
+    "aimo3-ref-26de63",
+    "aimo3-ref-424e18",
+    "aimo3-ref-42d360",
+    "aimo3-ref-641659",
+    "aimo3-ref-86e8e5",
+    "aimo3-ref-92ba6a",
+    "aimo3-ref-9c1c5f",
+    "aimo3-ref-a295e9",
+    "aimo3-ref-dd7f5e"
+  ],
+  "repetitions": 3,
+  "run_id": "main-20261113-real",
+  "scoring_definition": {
+    "answer_format": "mixed",
+    "invalid_is_wrong": true,
+    "math_evaluator": "math-verify==0.9.0"
+  },
+  "source_code_sha256": {
+    "src\\a6_scaling\\__init__.py": "5a6f9ff349f68fa710a5c1c8e0e588177b61390f05f492cab9ab0dbe1a347244",
+    "src\\a6_scaling\\aggregation.py": "01a012c9bbcad97b8bd9e81cc40022fc20bebadd10a008836417c4e818453bb8",
+    "src\\a6_scaling\\budget.py": "8f87eeae2d6f560167ba699ce4890d49c926501f19957fa04277ce056d63a900",
+    "src\\a6_scaling\\cli.py": "d8774ad7a54fb2a41312db3a200acdbb8c9fbc783542d01610228eef15bf2ebc",
+    "src\\a6_scaling\\client.py": "f135b4f75bab0f9d3f7bc11577d74ebb80fab17fc8d08f32bc44d49f84e4cca0",
+    "src\\a6_scaling\\config.py": "50c8fa6ee04dcdcc1ad312923c6b2acd59bf67faa799a4c9762f1e91bc726ea1",
+    "src\\a6_scaling\\datasets.py": "26063a84ce553f937117fcf594cff548224b961301b248a8542db829c206fff0",
+    "src\\a6_scaling\\logging_io.py": "263d0d0fb33eaffce3dde231f46ed3b0f4ad143adef117a378bb356b5734bc5a",
+    "src\\a6_scaling\\parsing.py": "ad6f78dfcd0495b7cc6432f21162d2aec4816465f93c9007681c5002e4f963c2",
+    "src\\a6_scaling\\plots.py": "96667f14a25e67ae0b435f59a510e4cc20efd2a3e8f62209ec91c630cffdf866",
+    "src\\a6_scaling\\prompts.py": "8cd25ab4645444a3be243a7ac2033d7de08db10274878420beffba6ca3f5ef21",
+    "src\\a6_scaling\\runner.py": "6b68e5f2870f509bf8c8416614fbeff26c407a8f9a0cee3502bf97379b43b614",
+    "src\\a6_scaling\\schemas.py": "a2d73eaa33fc3def58aa2c8159ca0f40d4935a956ee3402e191368b28b7c984e",
+    "src\\a6_scaling\\scoring.py": "39962f96191c7dd6d08e53028e4b8cf13e76e485c868b4c2c99bcbf6fec8fd86",
+    "src\\a6_scaling\\stats.py": "6bd1f6151111cb12318ae0f00e4a9ea45b6ecd644542d7eec2da6828535467c7",
+    "src\\a6_scaling\\strategies.py": "5fa8401aba52fb316b9cc2901488966e6e87cd8f66dfde63da43cf9529db5a00"
+  },
+  "source_config_path": "D:\\shares\\NLP\\FinalProject\\configs\\main.toml",
+  "status": "completed",
+  "total_cost_cny": "33.228729",
+  "total_trials": 600,
+  "unknown_cost_cny": "0.000000",
+  "unknown_cost_resolved": true
+}

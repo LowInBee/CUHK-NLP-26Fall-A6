@@ -28,7 +28,7 @@ if (@($trials | Where-Object { $_.is_correct -ne "True" }).Count -ne 0) {
   throw "Smoke fixtures should score all 10 trials correct"
 }
 $calls = Get-Content (Join-Path $runDir "api_calls.jsonl") | ForEach-Object { $_ | ConvertFrom-Json }
-if ($calls.Count -ne 14) {
-  throw "Expected 14 unique API/mock calls, found $($calls.Count)"
+if ($calls.Count -ne 34) {
+  throw "Expected 34 unique API/mock calls, found $($calls.Count)"
 }
 Write-Output "Smoke run passed: $runDir"

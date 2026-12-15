@@ -1,0 +1,16 @@
+{
+  "run_ids": [
+    "pilot-20261113-real",
+    "main-20261113-real"
+  ],
+  "balance_before_cny": "92.14",
+  "balance_after_cny": "75.30",
+  "observed_net_balance_decrease_cny": "16.84",
+  "conservative_peak_rate_logged_cost_cny": "33.681355",
+  "weekend_offpeak_estimate_cny": "16.8406775",
+  "observed_delta_minus_offpeak_estimate_cny": "-0.0006775",
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "pricing_verified_utc_date": "2026-11-14",
+  "rate_basis": "Official DeepSeek deepseek-flash peak rates of CNY 2/0.04/8 per million uncached-input/cached-input/output tokens; weekend idle rates are half the peak rates.",
+  "limitation": "Account balance change is not an itemized invoice and may include unrelated API account usage."
+}

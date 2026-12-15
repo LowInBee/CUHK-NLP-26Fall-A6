@@ -1,0 +1,15 @@
+{
+  "active_calls": [],
+  "completed_trials": 36,
+  "last_completed_trial_id": "hmmt2026-28__high__none__r2",
+  "last_error": null,
+  "prior_spend_cny": "33.681355",
+  "project_total_cost_cny": "36.329199",
+  "run_id": "prescreen-hmmt2026-20261213",
+  "status": "completed",
+  "total_cost_cny": "2.647844",
+  "total_trials": 36,
+  "unknown_cost_cny": "0.000000",
+  "unknown_cost_resolved": true,
+  "updated_at_utc": "2026-12-14T08:23:03.260475Z"
+}

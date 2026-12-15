@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from decimal import Decimal
 from time import monotonic
 from typing import Callable
 
-from .aggregation import choose_verifier_candidate, majority_vote
-from .prompts import render_solver, render_verifier
+from .aggregation import choose_scored_candidate, majority_vote, parse_verifier_score
+from .prompts import render_candidate_verifier, render_solver
 from .schemas import Question
 
 
@@ -37,6 +38,8 @@ class StrategyResult:
     total_cost_cny: str
     failure_category: str | None
     latency_ms: float
+    candidate_scores: dict[str, float | None] = field(default_factory=dict)
+    verifier_details: dict[str, dict] = field(default_factory=dict)
 
 
 Invoke = Callable[[str, str, str | None, str, str, str], dict]
@@ -48,18 +51,23 @@ def execute_strategy(
     repetition: int,
     invoke: Invoke,
     reasoning_efforts: dict[str, str],
-    candidate_pool: list[Candidate] | None = None,
+    max_concurrency: int = 1,
+    *,
+    solver_effort: str | None = None,
+    verifier_effort: str | None = None,
+    candidate_count: int = 3,
 ) -> StrategyResult:
+    if method not in {"direct_low", "direct_high", "self_consistency_3", "outcome_verifier", "step_verifier"}:
+        raise ValueError(f"Unsupported strategy: {method}")
+    if type(candidate_count) is not int or candidate_count < 1:
+        raise ValueError("candidate_count must be a positive integer")
+    if type(max_concurrency) is not int or max_concurrency < 1:
+        raise ValueError("max_concurrency must be a positive integer")
     started = monotonic()
-    candidates: list[Candidate] = []
+    effort = solver_effort if solver_effort is not None else reasoning_efforts[method]
 
     def generate(candidate_id: str) -> Candidate:
-        effort = reasoning_efforts[method]
-        version, prompt_sha, prompt = render_solver(
-            question.statement,
-            effort,
-            candidate=method in {"self_consistency_3", "outcome_verifier", "step_verifier"},
-        )
+        version, prompt_sha, prompt = render_solver(question.statement)
         result = invoke(prompt, "solver", candidate_id, effort, version, prompt_sha)
         candidate = Candidate(
             candidate_id=candidate_id,
@@ -72,68 +80,62 @@ def execute_strategy(
             output_tokens=result["output_tokens"],
             total_cost_cny=result["total_cost_cny"],
         )
-        candidates.append(candidate)
         return candidate
 
     if method in {"direct_low", "direct_high"}:
         candidate = generate("candidate-1")
         return _result_from_candidate(candidate, started)
 
-    if method in {"outcome_verifier", "step_verifier"} and candidate_pool:
-        candidates.extend(candidate_pool)
-    else:
-        for index in range(1, 4):
-            generate(f"candidate-{index}")
+    with ThreadPoolExecutor(max_workers=min(candidate_count, max_concurrency)) as executor:
+        candidates = list(executor.map(generate, [f"candidate-{index}" for index in range(1, candidate_count + 1)]))
 
     candidate_dicts = [
         {
             "candidate_id": candidate.candidate_id,
             "text": candidate.text,
             "raw_answer": candidate.raw_answer,
-            "normalized_answer": candidate.normalized_answer,
+            "normalized_answer": candidate.normalized_answer if candidate.parse_status == "valid" else None,
+            "parse_status": candidate.parse_status,
         }
         for candidate in candidates
     ]
+    candidate_scores: dict[str, float | None] = {}
+    verifier_details: dict[str, dict] = {}
+    verifier_calls: list[dict] = []
     if method == "self_consistency_3":
         selected_id, selected_answer, failure = majority_vote(candidate_dicts)
     else:
-        version, prompt_sha, prompt = render_verifier(question.statement, candidate_dicts, method == "step_verifier")
-        verifier = invoke(prompt, "verifier", None, reasoning_efforts[method], version, prompt_sha)
-        candidate_id, failure = choose_verifier_candidate(verifier["text"], candidate_dicts)
-        selected_id = candidate_id
-        selected_answer = next(
-            (candidate.normalized_answer for candidate in candidates if candidate.candidate_id == selected_id),
-            None,
-        )
-        candidates.append(
-            Candidate(
-                candidate_id="verifier",
-                text=verifier["text"],
-                raw_answer="",
-                normalized_answer=None,
-                parse_status="not_applicable",
-                call_id=verifier["call_id"],
-                input_tokens=verifier["input_tokens"],
-                output_tokens=verifier["output_tokens"],
-                total_cost_cny=verifier["total_cost_cny"],
-            )
-        )
+        step = method == "step_verifier"
+        scoring_effort = verifier_effort if verifier_effort is not None else reasoning_efforts[method]
+        # Verification stays serial so latency is solver wall time plus all verifier calls.
+        for candidate in candidate_dicts:
+            version, prompt_sha, prompt = render_candidate_verifier(question.statement, candidate, step)
+            candidate_id = candidate["candidate_id"]
+            verifier = invoke(prompt, "verifier", candidate_id, scoring_effort, version, prompt_sha)
+            verifier_calls.append(verifier)
+            score, details, _ = parse_verifier_score(verifier["text"], step, verifier.get("finish_reason"))
+            candidate_scores[candidate_id] = score
+            verifier_details[candidate_id] = details
+        selected_id, selected_answer, failure = choose_scored_candidate(candidate_dicts, candidate_scores)
     selected = next((candidate for candidate in candidates if candidate.candidate_id == selected_id), None)
-    if selected is None and selected_answer is not None:
-        selected = next((candidate for candidate in candidates if candidate.normalized_answer == selected_answer), None)
     return StrategyResult(
         selected_candidate_id=selected_id,
         selected_answer_raw=selected.raw_answer if selected else "",
         selected_answer_normalized=selected_answer,
         parse_status=selected.parse_status if selected else "invalid",
-        candidate_ids=[candidate.candidate_id for candidate in candidates if candidate.candidate_id != "verifier"],
-        candidate_answers={candidate.candidate_id: candidate.normalized_answer for candidate in candidates if candidate.candidate_id != "verifier"},
-        call_ids=[candidate.call_id for candidate in candidates],
-        input_tokens=sum(candidate.input_tokens for candidate in candidates),
-        output_tokens=sum(candidate.output_tokens for candidate in candidates),
-        total_cost_cny=str(sum((Decimal(candidate.total_cost_cny) for candidate in candidates), Decimal("0"))),
+        candidate_ids=[candidate.candidate_id for candidate in candidates],
+        candidate_answers={candidate["candidate_id"]: candidate["normalized_answer"] for candidate in candidate_dicts},
+        call_ids=[candidate.call_id for candidate in candidates] + [call["call_id"] for call in verifier_calls],
+        input_tokens=sum(candidate.input_tokens for candidate in candidates) + sum(call["input_tokens"] for call in verifier_calls),
+        output_tokens=sum(candidate.output_tokens for candidate in candidates) + sum(call["output_tokens"] for call in verifier_calls),
+        total_cost_cny=str(
+            sum((Decimal(candidate.total_cost_cny) for candidate in candidates), Decimal("0"))
+            + sum((Decimal(call["total_cost_cny"]) for call in verifier_calls), Decimal("0"))
+        ),
         failure_category=failure,
         latency_ms=(monotonic() - started) * 1000,
+        candidate_scores=candidate_scores,
+        verifier_details=verifier_details,
     )
 
 

@@ -19,7 +19,10 @@ def calculate_cost(
     completion_tokens = int(usage.get("completion_tokens", usage.get("output_tokens", 0)) or 0)
     details = usage.get("prompt_tokens_details") or usage.get("input_token_details") or {}
     cached = int(
-        usage.get("cached_input_tokens", details.get("cached_tokens", details.get("cached_input_tokens", 0))) or 0
+        usage.get(
+            "prompt_cache_hit_tokens",
+            usage.get("cached_input_tokens", details.get("cached_tokens", details.get("cached_input_tokens", 0))),
+        ) or 0
     )
     uncached = max(prompt_tokens - cached, 0)
     input_cost = (
